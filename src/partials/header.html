@@ -1,0 +1,73 @@
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/></filter>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#1f1833"/><path d="M6 6h12a12 12 0 0 1-12 12z" fill="#ffc833"/><path d="M34 6v12A12 12 0 0 1 22 6z" fill="#ee4a33"/><path d="M34 34H22a12 12 0 0 1 12-12z" fill="#bfe3d8"/><path d="M6 34V22a12 12 0 0 1 12 12z" fill="#f8cabf"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap header__row">
+    <a class="logo" href="{{root}}index.html" aria-label="{{name}}, home"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>{{name}}</span></a>
+
+    <nav class="gooey" aria-label="Main">
+      <div class="gooey__goo" aria-hidden="true"><span class="gooey__blob"></span></div>
+      <ul class="gooey__list">
+        <li><a class="gooey__link" href="{{root}}index.html" data-nav="home">Home</a></li>
+        <li><a class="gooey__link" href="{{root}}about.html" data-nav="about">About</a></li>
+        <li class="has-panel">
+          <a class="gooey__link" href="{{root}}services.html" data-nav="services">Services</a>
+          <button class="gooey__toggle" type="button" aria-expanded="false" aria-controls="services-panel"><span class="sr-only">Show all services</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </li>
+        <li><a class="gooey__link" href="{{root}}work.html" data-nav="work">Work</a></li>
+        <li><a class="gooey__link" href="{{root}}blog.html" data-nav="blog">Blog</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--sm btn--specular is-glass header__cta" href="{{root}}contact.html">Start a project</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><b class="sr-only">Open menu</b></button>
+  </div>
+
+  <div class="cardnav" id="services-panel">
+    <div class="cardnav__card"><p class="cardnav__title">Get found</p><div>
+      <a href="{{root}}services/seo-services.html">SEO services</a>
+      <a href="{{root}}services/local-seo.html">Local SEO</a>
+      <a href="{{root}}services/technical-seo.html">Technical SEO</a>
+      <a href="{{root}}services/ai-seo.html">AI SEO and GEO</a>
+    </div></div>
+    <div class="cardnav__card"><p class="cardnav__title">Get chosen</p><div>
+      <a href="{{root}}services/google-ads.html">Google Ads</a>
+      <a href="{{root}}services/facebook-instagram-ads.html">Facebook and Instagram ads</a>
+      <a href="{{root}}services/social-media-marketing.html">Social media marketing</a>
+    </div></div>
+    <div class="cardnav__card"><p class="cardnav__title">Get the enquiry</p><div>
+      <a href="{{root}}services/website-design.html">Website design</a>
+      <a href="{{root}}services/content-marketing.html">Content marketing</a>
+      <a href="{{root}}services/conversion-rate-optimization.html">Conversion optimisation</a>
+    </div></div>
+  </div>
+</header>
+
+<div class="flowing on-ink" id="mobile-menu">
+  <nav class="flowing__list" aria-label="Mobile">
+    <div class="flowing__item"><a href="{{root}}index.html" data-nav="home">Home</a><div class="flowing__marquee" aria-hidden="true"><div><div class="flowing__track"></div></div></div></div>
+    <div class="flowing__item"><a href="{{root}}about.html" data-nav="about">About</a><div class="flowing__marquee" aria-hidden="true"><div><div class="flowing__track"></div></div></div></div>
+    <div class="flowing__item"><a href="{{root}}services.html" data-nav="services">Services</a><div class="flowing__marquee" aria-hidden="true"><div><div class="flowing__track"></div></div></div></div>
+    <div class="flowing__item"><a href="{{root}}work.html" data-nav="work">Work</a><div class="flowing__marquee" aria-hidden="true"><div><div class="flowing__track"></div></div></div></div>
+    <div class="flowing__item"><a href="{{root}}blog.html" data-nav="blog">Blog</a><div class="flowing__marquee" aria-hidden="true"><div><div class="flowing__track"></div></div></div></div>
+    <div class="flowing__item"><a href="{{root}}contact.html" data-nav="contact">Contact</a><div class="flowing__marquee" aria-hidden="true"><div><div class="flowing__track"></div></div></div></div>
+  </nav>
+  <div class="flowing__foot">
+    <div class="flowing__services">
+      <a href="{{root}}services/seo-services.html">SEO</a>
+      <a href="{{root}}services/local-seo.html">Local SEO</a>
+      <a href="{{root}}services/google-ads.html">Google Ads</a>
+      <a href="{{root}}services/social-media-marketing.html">Social media</a>
+      <a href="{{root}}services/website-design.html">Websites</a>
+      <a href="{{root}}services/ai-seo.html">AI SEO</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">

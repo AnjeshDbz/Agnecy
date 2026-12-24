@@ -1,0 +1,31 @@
+/* ==========================================================================
+   animations.css: keyframes and reduced-motion rules
+   Entrance states are set by animations.js at runtime, so content stays visible
+   if JavaScript fails to load.
+   ========================================================================== */
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes star-b { to { transform: translateX(-100%); opacity: 0; } }
+@keyframes star-t { to { transform: translateX(100%); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+  }
+  .btn--star > i { display: none; }
+  .expand__track { height: auto; }
+  .expand__stage { position: relative; }
+}
+
+/* Without JavaScript: static, readable versions of the scripted components */
+html:not(.js) .expand__track { height: auto; }
+html:not(.js) .expand__stage { position: relative; }
+html:not(.js) .ring { height: auto; display: flex; gap: 1.5rem; overflow-x: auto; padding-inline: var(--gutter); }
+html:not(.js) .ring__item { position: static; margin: 0; flex: none; }
+html:not(.js) .spiral { height: auto; display: flex; flex-wrap: wrap; gap: 1rem; padding-block: 3rem; -webkit-mask: none; mask: none; }
+html:not(.js) .spiral__item { position: static; margin: 0; }
+html:not(.js) .hero__bar, html:not(.js) .flex__nav, html:not(.js) .ring__nav { display: none; }
