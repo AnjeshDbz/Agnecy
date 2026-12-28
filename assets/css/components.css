@@ -3,7 +3,7 @@
    ========================================================================== */
 
 /* ---------- Logo ---------- */
-.logo { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font: 800 1.55rem/1 var(--display); font-stretch: 115%; letter-spacing: -.03em; }
+.logo { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font: 800 1.4rem/1 var(--display); font-stretch: 115%; letter-spacing: -.03em; }
 .logo svg { width: 38px; height: 38px; }
 
 body.is-locked .header { background: none; box-shadow: none; }
@@ -41,7 +41,7 @@ html:not(.js) .gooey__link[aria-current="page"] { background: var(--taxi); color
 .cardnav__card:nth-child(1) { background: #170d27; }
 .cardnav__card:nth-child(2) { background: #1f1435; }
 .cardnav__card:nth-child(3) { background: #271e37; }
-.cardnav__title { font: 700 1.6rem/1 var(--display); letter-spacing: -.02em; color: var(--taxi); }
+.cardnav__title { font: 700 var(--fs-h3)/1 var(--display); letter-spacing: -.02em; color: var(--taxi); }
 .cardnav a { display: flex; justify-content: space-between; gap: 1rem; padding: .42rem 0; text-decoration: none; font-weight: 500; border-top: 1px solid var(--line); }
 .cardnav a::after { content: "→"; transition: transform .25s var(--ease); }
 .cardnav a:hover::after { transform: translateX(5px); }
@@ -58,11 +58,11 @@ html:not(.js) .gooey__link[aria-current="page"] { background: var(--taxi); color
 .flowing.is-open { visibility: visible; clip-path: circle(150% at calc(100% - 46px) 42px); transition: clip-path .8s var(--ease), visibility 0s; }
 .flowing__list { flex: 1; display: flex; flex-direction: column; }
 .flowing__item { position: relative; flex: 1; min-height: 62px; overflow: hidden; border-top: 1px solid var(--line-light); }
-.flowing__item > a { position: absolute; inset: 0; display: flex; align-items: center; padding-inline: var(--gutter); font: 700 clamp(1.7rem, 8vw, 2.9rem)/1 var(--display); font-stretch: 112%; letter-spacing: -.02em; text-decoration: none; }
+.flowing__item > a { position: absolute; inset: 0; display: flex; align-items: center; padding-inline: var(--gutter); font: 700 clamp(1.5rem, 6.5vw, 2.25rem)/1 var(--display); font-stretch: 112%; letter-spacing: -.02em; text-decoration: none; }
 .flowing__item > a[aria-current="page"] { color: var(--taxi); }
 .flowing__marquee { position: absolute; inset: 0; overflow: hidden; background: var(--taxi); color: var(--ink); pointer-events: none; transform: translateY(101%); }
 .flowing__marquee > div { height: 100%; }
-.flowing__track { display: flex; align-items: center; height: 100%; width: max-content; font: 700 clamp(1.7rem, 8vw, 2.9rem)/1 var(--display); font-stretch: 112%; white-space: nowrap; animation: marquee 9s linear infinite; animation-play-state: paused; }
+.flowing__track { display: flex; align-items: center; height: 100%; width: max-content; font: 700 clamp(1.5rem, 6.5vw, 2.25rem)/1 var(--display); font-stretch: 112%; white-space: nowrap; animation: marquee 9s linear infinite; animation-play-state: paused; }
 .flowing__item.is-on .flowing__track { animation-play-state: running; }
 .flowing__track span { padding-right: 1.2rem; }
 .flowing__track i { width: 74px; height: 38px; border-radius: 99px; margin-right: 1.2rem; background: var(--red); }
@@ -72,11 +72,11 @@ html:not(.js) .gooey__link[aria-current="page"] { background: var(--taxi); color
 .flowing__services a { padding: .5rem .9rem; border: 1px solid var(--line-light); border-radius: 99px; text-decoration: none; font-size: var(--fs-small); }
 
 /* ---------- Buttons ---------- */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 56px; padding: .8rem 1.8rem; border: 0; border-radius: 99px; font: 600 1.0625rem/1.1 var(--body); text-decoration: none; cursor: pointer; transition: transform .25s var(--ease); white-space: nowrap; }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 56px; padding: .8rem 1.8rem; border: 0; border-radius: 99px; font: 600 1rem/1.1 var(--body); text-decoration: none; cursor: pointer; transition: transform .25s var(--ease); white-space: nowrap; }
 .btn:active { transform: scale(.97); }
 .btn svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
 .btn:hover svg { transform: translateX(4px); }
-.btn--sm { min-height: 48px; padding: .6rem 1.35rem; font-size: 1rem; }
+.btn--sm { min-height: 48px; padding: .6rem 1.35rem; font-size: .9375rem; }
 
 /* Specular: rim light follows the pointer (--a angle, --near 0..1 set in interactions.js) */
 .btn--specular { --a: 315deg; --near: .3; background: var(--red); color: #fff; box-shadow: 0 14px 34px -14px rgba(217, 52, 31, .7); }
@@ -109,7 +109,7 @@ html:not(.js) .gooey__link[aria-current="page"] { background: var(--taxi); color
 .loop { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .loop__track { display: flex; width: max-content; will-change: transform; }
 .loop__set { display: flex; flex: none; }
-.loop__item { display: flex; align-items: center; gap: .75rem; padding-inline: clamp(1.4rem, 2.6vw, 2.8rem); font: 700 1.4rem/1 var(--display); filter: grayscale(1); opacity: .55; transition: filter .35s, opacity .35s, transform .35s var(--ease); white-space: nowrap; }
+.loop__item { display: flex; align-items: center; gap: .75rem; padding-inline: clamp(1.4rem, 2.6vw, 2.8rem); font: 700 1.2rem/1 var(--display); filter: grayscale(1); opacity: .55; transition: filter .35s, opacity .35s, transform .35s var(--ease); white-space: nowrap; }
 .loop__item svg { width: 38px; height: 38px; }
 .loop__item:hover { filter: none; opacity: 1; transform: scale(1.07); }
 
@@ -132,7 +132,7 @@ html:not(.js) .gooey__link[aria-current="page"] { background: var(--taxi); color
 .bento__card:nth-child(2) { grid-column: span 5; }
 .bento__card:nth-child(3), .bento__card:nth-child(4), .bento__card:nth-child(5) { grid-column: span 4; }
 .bento__card:nth-child(6) { grid-column: span 12; min-height: 250px; flex-direction: row; align-items: end; }
-.bento__card h3 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); }
+.bento__card h3 { font-size: var(--fs-h3); }
 .bento__card p { margin-top: .8rem; color: var(--text-soft); max-width: 44ch; }
 .bento__more { display: inline-flex; gap: .5rem; margin-top: 1rem; font-weight: 600; color: var(--taxi); }
 .bento__more::after { content: "→"; transition: transform .25s var(--ease); }
@@ -142,7 +142,7 @@ html:not(.js) .gooey__link[aria-current="page"] { background: var(--taxi); color
 .bento__spark { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--taxi); pointer-events: none; }
 .bento__ripple { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255, 200, 51, .35), transparent 70%); pointer-events: none; }
 .more-services { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 2.5rem; border-top: 1px solid var(--line-light); }
-.more-services a { display: flex; justify-content: space-between; gap: 1rem; padding: 1.3rem 1.2rem 1.3rem 0; text-decoration: none; font: 600 1.2rem/1.2 var(--display); transition: color .2s; }
+.more-services a { display: flex; justify-content: space-between; gap: 1rem; padding: 1.3rem 1.2rem 1.3rem 0; text-decoration: none; font: 600 var(--fs-h4)/1.2 var(--display); transition: color .2s; }
 .more-services a::after { content: "→"; }
 .more-services a:hover { color: var(--taxi); }
 
@@ -195,7 +195,7 @@ html:not(.js) .gooey__link[aria-current="page"] { background: var(--taxi); color
 .board th, .board td { text-align: left; padding: 1.15rem 1.4rem; vertical-align: middle; }
 .board thead th { font: 500 var(--fs-small)/1.2 var(--body); color: var(--text-soft); padding-block: .4rem; }
 .board tbody tr > * { background: var(--ink-2); }
-.board tbody tr > :first-child { border-radius: var(--r-s) 0 0 var(--r-s); font: 700 clamp(1.4rem, 1rem + 1.6vw, 2.5rem)/1 var(--display); font-stretch: 78%; letter-spacing: .01em; color: var(--taxi); }
+.board tbody tr > :first-child { border-radius: var(--r-s) 0 0 var(--r-s); font: 700 var(--fs-h3)/1.1 var(--display); font-stretch: 78%; letter-spacing: .01em; color: var(--taxi); }
 .board tbody tr > :last-child { border-radius: 0 var(--r-s) var(--r-s) 0; white-space: nowrap; color: var(--foam); font-weight: 600; }
 
 /* ---------- Quotes ---------- */
@@ -203,7 +203,7 @@ html:not(.js) .gooey__link[aria-current="page"] { background: var(--taxi); color
 .quote { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; min-height: 330px; padding: 2rem; border-radius: var(--r-l); border: 1px solid var(--line); --tone: var(--blush); background: radial-gradient(90% 80% at 0 0, color-mix(in srgb, var(--tone) 17%, transparent), transparent 75%), var(--ink-2); }
 .quote:nth-child(2) { --tone: var(--foam); margin-top: 3rem; }
 .quote:nth-child(3) { --tone: var(--taxi); }
-.quote blockquote { margin: 0; font: 600 1.45rem/1.25 var(--display); letter-spacing: -.01em; }
+.quote blockquote { margin: 0; font: 600 var(--fs-h4)/1.4 var(--display); letter-spacing: -.01em; }
 .quote figcaption { display: flex; align-items: center; gap: .9rem; line-height: 1.35; }
 .quote figcaption i { width: 48px; height: 48px; border-radius: 50%; border: 2px dashed var(--tone); flex: none; }
 .quote figcaption strong { display: block; }
@@ -233,7 +233,7 @@ html:not(.js) .gooey__link[aria-current="page"] { background: var(--taxi); color
 .faq details:first-child { border-top: 1px solid var(--line); }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.4rem 0; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary h3 { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.5rem); font-weight: 600; }
+.faq summary h3 { font-size: var(--fs-h4); font-weight: 600; }
 .faq summary::after { content: ""; flex: none; width: 22px; height: 22px; background: linear-gradient(var(--red), var(--red)) 50% 50% / 100% 3px no-repeat, linear-gradient(var(--red), var(--red)) 50% 50% / 3px 100% no-repeat; transition: transform .35s var(--ease); }
 .faq details[open] summary::after { transform: rotate(135deg); }
 .faq__body { overflow: hidden; }

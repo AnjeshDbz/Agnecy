@@ -3,3 +3,5 @@ node_modules/
 Thumbs.db
 .vscode/
 .env*
+# full-size picture originals; the site uses the WebP versions in the subfolders
+assets/images/*.png

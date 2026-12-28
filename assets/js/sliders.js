@@ -4,6 +4,7 @@
    ========================================================================== */
 (function () {
   const { $, $$, clamp, reduced, hover, whileVisible, ticker, tween: run, ease } = window.Site;
+  const here = document.currentScript.src;
   const mod = (n, m) => ((n % m) + m) % m;
 
   /* ======================= Hero: liquid drag ======================= */
@@ -66,18 +67,55 @@
 
     let pos = 0, target = 0, vel = 0, py = .5, active = 0, drag = null, tween = null, painted = [], copyTimer = 0;
 
+    /* Photos. Browsers do not let WebGL read image files on file://, so when the
+       page is opened from disk the same photos come from hero-photos.js. */
+    let hopping = false;
+    // "imageTall" is the upright version for phones and tablets; only the shape on screen is loaded.
+    const photos = slides.map(() => ({}));
+    let embedded = null, canLoad = false;
+    const settle = i => {
+      if (hopping) { setTimeout(settle, 200, i); return; }
+      painted[i] = false; draw();
+    };
+    const photoFor = i => {
+      const slide = slides[i], url = (canvas.width / canvas.height <= 1.05 && slide.imageTall) || slide.image;
+      return url ? photos[i][url] ||= { img: new Image(), url } : null;
+    };
+    const loadPhotos = () => canLoad && slides.forEach((_, i) => {
+      const p = photoFor(i);
+      if (!p || p.asked) return;
+      p.asked = true;
+      p.img.onload = () => { p.ready = true; settle(i); };
+      p.img.onerror = () => { p.failed = true; settle(i); };
+      if (i === 0) p.img.fetchPriority = 'high';
+      const src = embedded ? embedded[p.url.split('/').pop()] : p.url;
+      if (src) p.img.src = src; else p.img.onerror();
+    });
+    const start = photosAsText => { embedded = photosAsText; canLoad = true; loadPhotos(); };
+    if (location.protocol === 'file:') {
+      const s = document.createElement('script');
+      s.src = new URL('hero-photos.js', here).href;
+      s.onload = () => start(window.HeroPhotos); s.onerror = () => start({});
+      document.head.append(s);
+    }
+
     function size() {
       const w = root.clientWidth, h = root.clientHeight;
       const dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2600000 / (w * h)));
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       painted = [];
+      if (location.protocol !== 'file:') canLoad = true;
+      loadPhotos();
       draw();
     }
     function sheet(i) { // paint each scene once per size, on demand
       if (painted[i]) return;
       const c = gl ? (sheets[0] ||= document.createElement('canvas')) : (sheets[i] ||= document.createElement('canvas'));
       c.width = canvas.width; c.height = canvas.height;
-      art.paint(c.getContext('2d'), c.width, c.height, i);
+      const ctx = c.getContext('2d'), photo = photoFor(i);
+      if (photo?.ready) art.photo(ctx, c.width, c.height, photo.img, slides[i]);
+      else if (photo && !photo.failed) { ctx.fillStyle = '#05010f'; ctx.fillRect(0, 0, c.width, c.height); } // still loading
+      else art.paint(ctx, c.width, c.height, i);
       if (gl) { gl.bindTexture(gl.TEXTURE_2D, textures[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); }
       painted[i] = true;
     }
@@ -169,8 +207,9 @@
       const at = mod(Math.round(pos), n), next = mod(at + Math.sign(d), n);
       if (gl) { sheet(at); sheet(i); [textures[next], textures[i]] = [textures[i], textures[next]]; }
       else { sheet(at); sheet(i); [sheets[next], sheets[i]] = [sheets[i], sheets[next]]; }
-      pos = at;
+      pos = at; hopping = true;
       const restore = () => {
+        hopping = false;
         if (gl) [textures[next], textures[i]] = [textures[i], textures[next]];
         else [sheets[next], sheets[i]] = [sheets[i], sheets[next]];
         [painted[next], painted[i]] = [painted[i], painted[next]];

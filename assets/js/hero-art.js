@@ -1,7 +1,7 @@
 /* ==========================================================================
    hero-art.js: paints the four Mumbai scenes used by the hero slider.
-   Drawn in code (not image files) so the WebGL effect also works when the
-   site is opened straight from disk (file://).
+   A slide with an "image" in the page's slide list shows that photo instead;
+   the painted scene is then the fallback if the photo cannot load.
    window.HeroArt.paint(ctx, width, height, index)
    ========================================================================== */
 (function () {
@@ -177,6 +177,33 @@
       ctx.scale(s, s);
       scene.draw(ctx);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
+    },
+    /* Photo slide. Wide screens: fills the frame; zoom below 1 pulls it back into
+       the bottom right to clear the headline. Tall screens: the subject sits in the
+       lower part (tall = share of the height). Both fade into the sky. */
+    photo(ctx, w, h, img, { x = .5, y = .5, tall = .5, zoom = 1 }) {
+      const iw = img.naturalWidth, ih = img.naturalHeight, wide = w / h > 1.05, sky = '#05010f';
+      const back = wide && zoom < 1;
+      const s = wide ? Math.max(w / iw, h / ih) * zoom : Math.max(h * tall / ih, w / iw);
+      const left = back ? w - iw * s : Math.min(0, Math.max(w - iw * s, w * (wide ? x : .5) - iw * s * x));
+      const top = wide && !back ? (h - ih * s) * y : h - ih * s;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, left, top, iw * s, ih * s);
+      if (left > 0) { // continue the ground to the left edge with a mirrored copy
+        ctx.save(); ctx.translate(left + 1, 0); ctx.scale(-1, 1);
+        ctx.drawImage(img, 0, top, iw * s, ih * s); ctx.restore();
+      }
+      if (wide) { // quiet the left side behind the text
+        const g = ctx.createLinearGradient(0, 0, w * .52, 0);
+        g.addColorStop(0, 'rgba(5, 1, 15, .62)'); g.addColorStop(.6, 'rgba(5, 1, 15, .5)'); g.addColorStop(1, 'rgba(5, 1, 15, 0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w * .52, h);
+      }
+      if (top > 0) {
+        const g = ctx.createLinearGradient(0, top, 0, top + ih * s * .3);
+        g.addColorStop(0, sky); g.addColorStop(1, 'rgba(5, 1, 15, 0)');
+        ctx.fillStyle = g; ctx.fillRect(0, top - 1, w, ih * s * .3 + 1);
+      }
     },
     paintNight(ctx, w, h) {
       const g = ctx.createLinearGradient(0, 0, 0, h);

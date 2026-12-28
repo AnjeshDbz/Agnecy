@@ -28,12 +28,14 @@
   /* type */
   --display: "Anek Latin", "Arial Narrow", Arial, sans-serif;
   --body: "Mukta", "Segoe UI", Arial, sans-serif;
-  --fs-hero: clamp(2.7rem, 1.25rem + 5.1vw, 6.4rem);
-  --fs-h2: clamp(2.1rem, 1.3rem + 3vw, 4.25rem);
-  --fs-h3: clamp(1.35rem, 1.15rem + .75vw, 1.9rem);
-  --fs-lead: clamp(1.1rem, 1.02rem + .4vw, 1.35rem);
-  --fs-body: 1.0625rem;
-  --fs-small: .9375rem;
+  --fs-hero: clamp(2.3rem, 1.6rem + 2.8vw, 4.5rem);
+  --fs-h2: clamp(1.75rem, 1.4rem + 1.5vw, 3rem);
+  --fs-statement: clamp(1.45rem, 1.2rem + 1.1vw, 2.25rem);
+  --fs-h3: clamp(1.2rem, 1.12rem + .35vw, 1.5rem);
+  --fs-h4: clamp(1.0625rem, 1.02rem + .2vw, 1.2rem);
+  --fs-lead: clamp(1.0625rem, 1.02rem + .2vw, 1.2rem);
+  --fs-body: 1rem;
+  --fs-small: .9rem;
 
   /* space + shape */
   --gutter: clamp(1.15rem, 4vw, 4rem);
@@ -113,7 +115,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.12; letter-spacing: -.012em; }
 
 /* ---------- Intro ---------- */
 .intro__grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem); align-items: end; }
-.intro__statement { font-size: clamp(1.8rem, 1.1rem + 2.7vw, 3.7rem); line-height: 1.06; }
+.intro__statement { font-size: var(--fs-statement); line-height: 1.18; }
 .intro__aside { display: grid; gap: 1.5rem; justify-items: start; }
 
 /* ---------- Work ---------- */
@@ -136,7 +138,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.12; letter-spacing: -.012em; }
 .cta { position: relative; overflow: hidden; isolation: isolate; }
 .cta__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .cta__inner { display: grid; justify-items: start; gap: 2rem; padding-block: clamp(6rem, 13vw, 12rem); }
-.cta h2 { font-size: clamp(2.6rem, 1.2rem + 6vw, 7rem); max-width: 10em; font-weight: 800; line-height: .94; }
+.cta h2 { font-size: var(--fs-hero); max-width: 10em; font-weight: 800; line-height: .94; }
 .cta__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 
 /* ---------- FAQ ---------- */
@@ -146,7 +148,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.12; letter-spacing: -.012em; }
 /* ---------- Footer ---------- */
 .footer { border-top: 1px solid var(--line); background: var(--ink); color: #fff; padding-top: clamp(4rem, 7vw, 7rem); overflow: hidden; }
 .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1.3fr 1.1fr; gap: 3rem 2.5rem; }
-.footer h2 { font-size: 1.15rem; margin-bottom: 1.1rem; letter-spacing: 0; }
+.footer h2 { font-size: var(--fs-h4); margin-bottom: 1.1rem; letter-spacing: 0; }
 .footer li a { display: inline-block; padding: .28rem 0; color: var(--text-soft); text-decoration: none; transition: color .2s; }
 .footer li a:hover { color: var(--taxi); }
 .footer__about p { color: var(--text-soft); max-width: 30ch; margin-top: 1.25rem; }
@@ -154,5 +156,5 @@ h3 { font-size: var(--fs-h3); line-height: 1.12; letter-spacing: -.012em; }
 .footer__social a { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line-light); border-radius: 50%; transition: background .25s, color .25s; }
 .footer__social a:hover { background: var(--taxi); color: var(--ink); }
 .footer__social svg { width: 20px; height: 20px; }
-.footer__city { margin: clamp(3.5rem, 11vw, 11rem) 0 0; font-family: "Anek Devanagari", var(--display); font-weight: 800; font-size: clamp(7rem, 31vw, 30rem); line-height: .82; height: .74em; text-align: center; color: var(--ink-3); user-select: none; }
+.footer__city { margin: clamp(3.5rem, 11vw, 11rem) 0 0; font-family: "Anek Devanagari", var(--display); font-weight: 800; font-size: clamp(5rem, 20vw, 18rem); line-height: .82; height: .74em; text-align: center; color: var(--ink-3); user-select: none; }
 .footer__legal { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.4rem; padding-right: calc(var(--gutter) + 4.5rem); border-top: 1px solid var(--line-light); font-size: var(--fs-small); color: var(--text-soft); }

@@ -20,7 +20,8 @@ Every page shares one header, footer and `<head>`. Edit the sources, then rebuil
 | Header, menus, footer, meta tags | `src/partials/` |
 | Page content, title and description | `src/pages/` |
 | Colours, type, spacing | the variables at the top of `assets/css/style.css` |
-| Hero illustrations | `assets/js/hero-art.js` |
+| Hero photos | replace the files in `assets/images/hero/` (`-tall` files are for phones and tablets), then rebuild. File names and focus points are in the slide list in `src/pages/index.html` |
+| Hero scenes without a photo | `assets/js/hero-art.js` |
 
 The HTML files in the root, `sitemap.xml` and `robots.txt` are generated: direct edits are overwritten by the next build. The build also lists links to pages that do not exist yet.
 
