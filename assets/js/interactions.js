@@ -1,6 +1,6 @@
 /* ==========================================================================
    interactions.js: specular buttons, magic bento, pixel cards,
-   circular text, swarm cursor
+   circular text, swarm cursor, journey (How we work)
    ========================================================================== */
 (function () {
   const { $, $$, clamp, reduced, hover, whileVisible, fitCanvas, ticker, rand } = window.Site;
@@ -165,5 +165,42 @@
       }
       ctx.globalAlpha = 1;
     });
+  });
+
+  /* ---- Journey: the example sheet follows the step being read ---- */
+  $$('[data-journey]').forEach(root => {
+    const steps = $$('.journey__step', root), sheets = $$('.sheet', root);
+    const stage = Object.assign(document.createElement('div'), { className: 'journey__stage' });
+    const wide = matchMedia('(min-width: 1024px) and (min-height: 600px)');
+    sheets.forEach((el, i) => el.classList.toggle('sheet--monthly', steps[i].classList.contains('journey__step--monthly')));
+    let current = -1, queued = false;
+    const update = () => {
+      queued = false;
+      if (!wide.matches) return;
+      const mid = innerHeight / 2;
+      let next = 0;
+      steps.forEach((el, i) => { if (el.getBoundingClientRect().top <= mid) next = i; });
+      if (next === current) return;
+      current = next;
+      steps.forEach((el, i) => { el.classList.toggle('is-active', i === next); el.classList.toggle('is-past', i < next); });
+      sheets.forEach((el, i) => el.classList.toggle('is-active', i === next));
+    };
+    const layout = () => {
+      root.classList.toggle('is-staged', wide.matches);
+      if (wide.matches) { stage.append(...sheets); root.append(stage); }
+      else { sheets.forEach((el, i) => steps[i].append(el)); stage.remove(); }
+      current = -1; update();
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    wide.addEventListener('change', layout);
+    root.addEventListener('pointermove', e => { // Spotlight Card
+      const el = e.target.closest('.sheet');
+      if (!el || e.pointerType === 'touch') return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--x', `${e.clientX - r.left}px`); el.style.setProperty('--y', `${e.clientY - r.top}px`);
+    });
+    layout();
   });
 })();
