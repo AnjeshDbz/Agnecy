@@ -1,6 +1,6 @@
 # Naka Digital: agency website
 
-"Naka Digital" is a dummy name until the real one is decided.
+"Naka Digital" and all contact details are dummy values until the real ones are decided. The phone number, `.example` email and address are not real and cannot reach anyone. Change them in `src/site.config.json`.
 
 Static, multi-page HTML site for a Mumbai digital marketing agency. HTML, CSS and vanilla JavaScript only: no frameworks, no animation library, no backend.
 

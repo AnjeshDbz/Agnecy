@@ -15,7 +15,7 @@
         <li><a href="tel:{{phoneLink}}"><span>Call</span><b>{{phoneDisplay}}</b></a></li>
         <li><a href="mailto:{{email}}"><span>Email</span><b>{{email}}</b></a></li>
       </ul>
-      <p class="contact__where">Based in Mumbai, Maharashtra</p>
+      <p class="contact__where">{{address}}</p>
     </div>
     <form class="form" data-form data-endpoint="{{formEndpoint}}" data-done="{{root}}thank-you.html" novalidate>
       <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required data-error="Add your name so we know who to ask for."></div>
@@ -51,7 +51,7 @@
 
 <section class="wrap band band--map" data-rise>
   <img src="{{root}}assets/images/contact/mumbai-map.webp" width="1376" height="768" loading="lazy" alt="A dark model map of Mumbai with a red pin">
-  <div class="band__text"><h2>Based in Mumbai</h2><p>Our office address and directions will be added here.</p></div>
+  <div class="band__text"><h2>Based in Mumbai</h2><p>{{address}}</p></div>
 </section>
 
 <section class="section"><div class="wrap faq__grid">

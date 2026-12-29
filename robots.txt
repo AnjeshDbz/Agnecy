@@ -5,4 +5,4 @@ Disallow: /src/
 Disallow: /tools/
 Disallow: /docs/
 
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://www.nakadigital.example/sitemap.xml

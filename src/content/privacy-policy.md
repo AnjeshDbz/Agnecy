@@ -11,9 +11,9 @@ noindex: true
 
 *Have a lawyer check this draft against Indian data protection law before launch. It must match what the finished website really does.*
 
-**Last updated:** [DATE]
+**Last updated:** 29 December 2026
 
-**Who we are.** [NEW BRAND NAME], operated by [LEGAL BUSINESS NAME], [ADDRESS]. Contact: [EMAIL].
+**Who we are.** [NEW BRAND NAME], operated by [LEGAL BUSINESS NAME], {{address}}. Contact: {{email}}.
 
 **What we collect.** The details you enter in our form: name, phone, email, company, website and message. If analytics is used, it also collects information such as pages viewed, device type and approximate location.
 
@@ -25,4 +25,4 @@ noindex: true
 
 **Cookies.** [LIST COOKIES USED, or state that none are used beyond what the site needs]
 
-**Your choices.** You can ask to see, correct or delete your details, or withdraw consent, by writing to [EMAIL]. You can also raise a complaint with [GRIEVANCE CONTACT].
+**Your choices.** You can ask to see, correct or delete your details, or withdraw consent, by writing to {{email}}. You can also raise a complaint with [GRIEVANCE CONTACT].
