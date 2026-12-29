@@ -1,0 +1,42 @@
+<!--{
+  "title": "Website and SEO Guides for Businesses | [NEW BRAND NAME]",
+  "description": "Plain guides on website costs, SEO, AI search and social media, written for business owners in Mumbai who want clear answers before they spend.",
+  "nav": "blog", "short": "Blog", "crumbs": []
+}-->
+<section class="phero phero--stage phero--blog" data-stage data-hue="3">
+  <div class="wrap phero__grid"><div class="phero__copy">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{root}}index.html">Home</a></li><li aria-current="page">Blog</li></ol></nav>
+    <h1>Website and SEO guides for business owners</h1>
+    <p class="lead">Clear answers on websites, search and social media, for people who run a business and have to make the decision.</p>
+    <div class="cta__actions"><a class="btn btn--specular" href="#guides">Browse the guides <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--star" href="{{root}}contact.html"><i aria-hidden="true"></i><i aria-hidden="true"></i>Ask a question</a></div></div>
+    <div class="fan"><div class="stage__lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+{{list:fan}}
+    </div>
+  </div>
+</section>
+<section class="section" id="guides">
+  <div class="wrap blog" data-blog data-size="4">
+    <div>
+      <div class="blog__bar">
+        <h2>Latest guides</h2>
+        <div class="field field--search"><label class="sr-only" for="blog-search">Search the guides</label><input id="blog-search" type="search" placeholder="Search the guides" autocomplete="off"></div>
+        <div class="chips" role="group" aria-label="Filter guides by topic"><button type="button" aria-pressed="true" data-filter="">All</button>{{list:topics}}</div>
+      </div>
+      <p class="sr-only" role="status" data-blog-status></p>
+      <div class="blog__grid">
+{{list:posts}}
+      </div>
+      <p class="blog__empty" hidden>Nothing matches that yet. Try a shorter word, or <a href="{{root}}contact.html">ask us directly</a>.</p>
+      <nav class="pager" aria-label="Pages of guides" hidden></nav>
+    </div>
+    <aside class="blog__side"><h2>Recent guides</h2>{{list:recent}}</aside>
+  </div>
+</section>
+<section class="cta on-ink" data-swarm>
+  <canvas class="cta__canvas" aria-hidden="true"></canvas>
+  <div class="wrap cta__inner">
+    <h2 data-fade>Is your question missing?</h2>
+    <p class="lead">Send it to us. If other owners would find it useful, we will write the answer.</p>
+    <div class="cta__actions"><a class="btn btn--specular" href="{{root}}contact.html">Ask us <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>

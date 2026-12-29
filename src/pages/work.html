@@ -1,0 +1,48 @@
+<!--{
+  "title": "Our Work: Websites and Digital Projects | [NEW BRAND NAME]",
+  "description": "Six concept projects by our Mumbai team, each with the problem, the decisions we would make and how we would judge the result. Client work comes next.",
+  "nav": "work", "short": "Work", "crumbs": [], "scripts": ["sliders"]
+}-->
+<section class="phero phero--show">
+  <div class="halo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{root}}index.html">Home</a></li><li aria-current="page">Work</li></ol></nav>
+    <h1>Our work: how we think through a project</h1>
+    <p class="lead">These six are concept projects for made-up brands. Each shows the problem, what we would decide and how we would judge it. Client projects will join them once each client has agreed.</p>
+  </div>
+  <div>
+    <h2 class="sr-only">One phone screen from each project</h2>
+    <div class="ring" data-ring>
+      <a class="ring__item" href="{{root}}work/tapri-lane.html"><img src="{{root}}assets/images/work/tapri-lane-screen.webp" width="928" height="1152" alt="Phone showing a map listing for Tapri Lane café"><h3>Tapri Lane</h3><p>Local SEO. The map listing, with hours and directions first.</p></a>
+      <a class="ring__item" href="{{root}}work/seaface-homes.html"><img src="{{root}}assets/images/work/seaface-homes-screen.webp" width="928" height="1152" alt="Phone showing a property landing page"><h3>Seaface Homes</h3><p>Redesign. A page that puts the price range up front.</p></a>
+      <a class="ring__item" href="{{root}}work/molar-street.html"><img src="{{root}}assets/images/work/molar-street-screen.webp" width="928" height="1152" alt="Phone showing a dental booking page"><h3>Molar Street</h3><p>Website design. Pick a time slot, done.</p></a>
+      <a class="ring__item" href="{{root}}work/paithani-post.html"><img src="{{root}}assets/images/work/paithani-post-screen.webp" width="928" height="1152" alt="Phone showing an Instagram post for sarees"><h3>Paithani Post</h3><p>Social media. The Friday drop, announced on Thursday.</p></a>
+      <a class="ring__item" href="{{root}}work/taloja-gears.html"><img src="{{root}}assets/images/work/taloja-gears-screen.webp" width="928" height="1152" alt="Phone showing a gear selection guide"><h3>Taloja Gears</h3><p>Content. A guide that answers the engineer's first question.</p></a>
+      <a class="ring__item" href="{{root}}work/dabba-daily.html"><img src="{{root}}assets/images/work/dabba-daily-screen.webp" width="928" height="1152" alt="Phone showing a tiffin subscription checkout"><h3>Dabba Daily</h3><p>Development. A checkout that says you can pause any day.</p></a>
+    </div>
+    <div class="ring__nav">
+      <button class="arrow arrow--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="arrow arrow--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" data-filterable>
+    <div class="blog__bar"><h2>Browse by service</h2>
+      <div class="chips" role="group" aria-label="Filter projects by service"><button type="button" aria-pressed="true" data-filter="">All</button><button type="button" aria-pressed="false" data-filter="Websites">Websites</button><button type="button" aria-pressed="false" data-filter="Online stores">Online stores</button><button type="button" aria-pressed="false" data-filter="SEO">SEO</button><button type="button" aria-pressed="false" data-filter="Local SEO">Local SEO</button><button type="button" aria-pressed="false" data-filter="Social media">Social media</button><button type="button" aria-pressed="false" data-filter="Content">Content</button></div>
+    </div>
+    <p class="sr-only" role="status" data-filter-status></p>
+    <div class="tiles">
+{{list:projects}}
+    </div>
+  </div>
+</section>
+<section class="cta on-ink" data-swarm>
+  <canvas class="cta__canvas" aria-hidden="true"></canvas>
+  <div class="wrap cta__inner">
+    <h2 data-fade>Have a similar project?</h2>
+    <p class="lead">Send us the one that comes closest and tell us what should be different.</p>
+    <div class="cta__actions"><a class="btn btn--specular" href="{{root}}contact.html">Start a project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--star" href="{{root}}website-cost-mumbai.html"><i aria-hidden="true"></i><i aria-hidden="true"></i>What a website costs</a></div>
+  </div>
+</section>

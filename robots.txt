@@ -1,3 +1,4 @@
+# All search and AI search crawlers may read the site, including OAI-SearchBot (ChatGPT search).
 User-agent: *
 Allow: /
 Disallow: /src/

@@ -4,7 +4,7 @@
 
 @media (max-width: 1199px) {
   .pixels { grid-template-columns: repeat(2, 1fr); }
-  .bento__card--mini:nth-child(n) { grid-column: span 6; }
+  .bento__card--mini:nth-child(n) { grid-column: span 4; }
   .bento__card:nth-child(1) p { max-width: 23ch; }
   .gooey__link { padding-inline: .9rem; }
 }
@@ -21,7 +21,7 @@
   .section-head--split, .intro__grid, .tools__grid, .faq__grid { grid-template-columns: 1fr; }
   .faq__side { position: static; }
   .bento__card:nth-child(n) { grid-column: span 6; }
-  .bento__card:nth-child(6) { grid-column: span 12; }
+  .bento__card:nth-child(6), .bento__card:nth-child(9) { grid-column: span 12; }
   .bento__card:nth-child(1) .bento__img { width: 100%; height: 72%; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
   .bento__card:nth-child(1) p { max-width: 44ch; }
   .bento__card:nth-child(5) { grid-column: span 12; min-height: 420px; }
@@ -32,7 +32,6 @@
   /* the line map turns vertical */
   .journey__step { gap: 1.6rem 2.5rem; }
 
-  .quotes { grid-template-columns: 1fr; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 
@@ -57,7 +56,7 @@
   .why__photo { min-height: 400px; }
 
   .hero__sub { min-height: 6em; margin-top: 1.1rem; }
-  .hero__cta { margin-top: .8rem; gap: .7rem; }
+  .hero__cta { margin-top: 1.5rem; gap: .7rem; }
   .hero__cta { flex-wrap: nowrap; }
   .hero__cta .btn { min-height: 50px; padding-inline: .8rem; flex: 1 1 0; font-size: 1rem; }
   .hero__cta .btn > svg { display: none; }
@@ -67,13 +66,6 @@
   .hero__tabs { width: 100%; justify-content: space-between; }
   .hero__tabs button { padding-inline: .5rem; flex: 1; }
 
-  /* carousel becomes a vertical accordion */
-  .flex { flex-direction: column; height: 760px; }
-  .flex__slide { border-radius: var(--r-m); }
-  .flex__slide.is-active { flex-grow: 6; }
-  .flex__slide img { width: 100%; height: auto; }
-  .flex__slide.is-active img { transform: translate(-50%, -63%) scale(1.02); }
-  .flex__info { width: calc(100vw - var(--gutter) * 2); }
 
   .board, .board tbody, .board tr, .board td, .board th[scope="row"] { display: block; }
   .board thead { display: none; }
@@ -94,4 +86,14 @@
 /* short laptop screens */
 @media (min-width: 1024px) and (max-height: 760px) {
   :root { --fs-hero: clamp(2.3rem, 1.5rem + 2.6vw, 3.5rem); }
+}
+
+/* Project carousel on phones and tablets: a swipe slider, every card captioned */
+@media (max-width: 1023px) {
+  .flex { height: auto; gap: .9rem; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); touch-action: auto; scrollbar-width: none; }
+  .flex::-webkit-scrollbar { display: none; }
+  .flex__slide, .flex__slide.is-active { flex: 0 0 min(82%, 400px); scroll-snap-align: start; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .flex__slide img { position: static; display: block; width: 100%; height: auto; min-width: 0; aspect-ratio: 1; transform: none; }
+  .flex__slide::after { content: none; }
+  .flex__info { position: static; display: block; width: 100%; padding: 1.2rem 1.2rem 1.4rem; opacity: 1; transform: none; }
 }

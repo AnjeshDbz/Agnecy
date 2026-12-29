@@ -1,5 +1,5 @@
 {
-  "name": "Naka Digital",
+  "name": "[NEW BRAND NAME]",
   "url": "https://www.example.com",
   "email": "hello@example.com",
   "phoneDisplay": "+91 00000 00000",
@@ -8,5 +8,6 @@
   "instagram": "https://www.instagram.com/",
   "linkedin": "https://www.linkedin.com/",
   "youtube": "https://www.youtube.com/",
-  "year": "2026"
+  "year": "2026",
+  "formEndpoint": ""
 }

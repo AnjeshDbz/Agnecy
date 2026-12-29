@@ -28,4 +28,4 @@ html:not(.js) .ring { height: auto; display: flex; gap: 1.5rem; overflow-x: auto
 html:not(.js) .ring__item { position: static; margin: 0; flex: none; }
 html:not(.js) .spiral { height: auto; display: flex; flex-wrap: wrap; gap: 1rem; padding-block: 3rem; -webkit-mask: none; mask: none; }
 html:not(.js) .spiral__item { position: static; margin: 0; }
-html:not(.js) .hero__bar, html:not(.js) .flex__nav, html:not(.js) .ring__nav { display: none; }
+html:not(.js) .hero__bar, html:not(.js) .flex__nav, html:not(.js) .quotes__nav, html:not(.js) .ring__nav { display: none; }

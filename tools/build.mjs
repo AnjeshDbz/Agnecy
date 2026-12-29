@@ -1,56 +1,84 @@
-/* Joins src/pages/*.html with src/partials and writes plain HTML to the project root.
-   No packages needed:  node tools/build.mjs
+/* Builds the plain HTML site. No packages needed:  node tools/build.mjs
 
-   Each page starts with a JSON block in an HTML comment:
-     <!--{ "title": "...", "description": "...", "nav": "home" }-->
-   Placeholders: {{root}} (relative path to the site root) and any key
-   from src/site.config.json, e.g. {{name}}, {{email}}. */
+   src/content/**.md   text pages. Settings at the top, then simple Markdown.
+   src/pages/**.html   hand-built pages (home, work, blog, contact ...)
+   src/partials        head, header, footer, example panels (sheets)
+   src/site.config.json  brand name, contact details, form address
+
+   Placeholders: {{root}} is the path to the site root; any key from
+   site.config.json works too, e.g. {{name}}. "[NEW BRAND NAME]" in text
+   is replaced by the name in site.config.json.
+
+   Unfinished details: text marked [CONFIRM ...], [PROJECT ...], [REVIEW ...]
+   or [TEAM ...] is left out of the site and listed after each build. */
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parsePage, renderPage, toFile } from './render.mjs';
 
 const base = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(base, p), 'utf8').replace(/\r\n/g, '\n');
+const list = (dir, ext) => readdirSync(join(base, dir), { recursive: true }).map(p => p.replaceAll('\\', '/')).filter(p => p.endsWith(ext)).sort();
 const config = JSON.parse(read('src/site.config.json'));
 const [head, header, footer] = ['head', 'header', 'footer'].map(n => read(`src/partials/${n}.html`));
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const plain = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
 
-const pages = readdirSync(join(base, 'src/pages'), { recursive: true }).map(p => p.replaceAll('\\', '/')).filter(p => p.endsWith('.html')).sort();
+/* ---- Collect pages: { file, meta, body } ---- */
+const waiting = [];
+const texts = list('src/content', '.md').map(p => parsePage(read(`src/content/${p}`), p, waiting));
+const sheets = Object.fromEntries(list('src/partials/sheets', '.html').map(p => [p.replace('.html', ''), read(`src/partials/sheets/${p}`)]));
+const site = { texts, sheets };
+const pages = [
+  ...list('src/pages', '.html').map(p => {
+    const source = read(`src/pages/${p}`);
+    return { file: p, meta: JSON.parse(source.match(/^<!--(\{[\s\S]*?\})-->/)[1]), body: source.replace(/^<!--\{[\s\S]*?\}-->\n/, '') };
+  }),
+  ...texts.map(t => ({ file: t.file, meta: t.meta, body: renderPage(t, site) }))
+];
+
 const urls = [];
+for (const { file, meta, body: raw } of pages) {
+  const body = raw.replace(/\{\{list:(\w+)\}\}/g, (_, kind) => renderPage.list(kind, site));
+  const root = meta.absolute ? '/' : '../'.repeat(file.split('/').length - 1);
+  const canonical = `${config.url}/${file === 'index.html' ? '' : file}`;
+  if (!meta.noindex) urls.push(canonical);
 
-for (const page of pages) {
-  const source = read(`src/pages/${page}`);
-  const meta = JSON.parse(source.match(/^<!--(\{[\s\S]*?\})-->/)[1]);
-  const body = source.replace(/^<!--\{[\s\S]*?\}-->\n/, '');
-  const root = '../'.repeat(page.split('/').length - 1);
-  const canonical = `${config.url}/${page === 'index.html' ? '' : page}`;
-  urls.push(canonical);
-
-  const faqs = [...body.matchAll(/<summary><h3>(.*?)<\/h3><\/summary>\s*<div class="faq__body"><p>([\s\S]*?)<\/p>/g)]
-    .map(([, q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } }));
+  const org = { '@id': `${config.url}/#organization` };
+  const image = `${config.url}/${meta.image || 'assets/images/og-home.jpg'}`;
+  const faqs = [...body.matchAll(/<summary><h3>(.*?)<\/h3><\/summary>\s*<div class="faq__body">([\s\S]*?)<\/div>/g)]
+    .map(([, q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } }));
+  const crumbs = meta.crumbs ? [['Home', ''], ...meta.crumbs, [meta.short || plain(meta.title.split(' | ')[0]), file]] : null;
   const graph = [
-    { '@type': 'Organization', '@id': `${config.url}/#organization`, name: config.name, url: `${config.url}/`, logo: `${config.url}/assets/icons/favicon.svg`, email: config.email, areaServed: { '@type': 'City', name: 'Mumbai' } },
-    { '@type': 'WebSite', '@id': `${config.url}/#website`, url: `${config.url}/`, name: config.name, publisher: { '@id': `${config.url}/#organization` }, inLanguage: 'en-IN' },
-    ...(meta.schema || []),
+    { '@type': 'Organization', ...org, name: config.name, url: `${config.url}/`, logo: `${config.url}/assets/icons/favicon.svg`, email: config.email, areaServed: { '@type': 'City', name: 'Mumbai' } },
+    { '@type': 'WebSite', '@id': `${config.url}/#website`, url: `${config.url}/`, name: config.name, publisher: org, inLanguage: 'en-IN' },
+    ...(crumbs ? [{ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, f], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${config.url}/${f}` })) }] : []),
+    ...(meta.layout === 'service' ? [{ '@type': 'Service', name: meta.short, serviceType: meta.short, description: meta.description, url: canonical, provider: org, areaServed: { '@type': 'City', name: 'Mumbai' } }] : []),
+    ...(meta.layout === 'article' ? [{ '@type': 'Article', headline: meta.h1, description: meta.description, image, datePublished: meta.date, dateModified: meta.updated || meta.date, author: org, publisher: org, mainEntityOfPage: canonical, inLanguage: 'en-IN' }] : []),
     ...(faqs.length ? [{ '@type': 'FAQPage', '@id': `${canonical}#faq`, mainEntity: faqs }] : [])
   ];
+  const scripts = ['main', 'navigation', ...(meta.scripts || []), 'interactions', 'animations', 'pages'];
 
   let html = `${head}${header}${body}${footer}`
     .replace('{{schema}}', () => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c'))
-    .replaceAll('{{title}}', esc(meta.title)).replaceAll('{{description}}', esc(meta.description))
-    .replaceAll('{{canonical}}', canonical).replaceAll('{{image}}', `${config.url}/${meta.image || 'assets/images/og-home.jpg'}`)
-    .replaceAll('{{root}}', root);
-  for (const [k, v] of Object.entries(config)) html = html.replaceAll(`{{${k}}}`, v);
+    .replace('{{scripts}}', () => scripts.map(s => `<script src="{{root}}assets/js/${s}.js" defer></script>`).join('\n  '))
+    .replace('{{robots}}', () => meta.noindex ? '<meta name="robots" content="noindex">\n  ' : '')
+    .replace('{{ogtype}}', meta.layout === 'article' ? 'article' : 'website')
+    .replaceAll('{{title}}', () => esc(meta.title)).replaceAll('{{description}}', () => esc(meta.description))
+    .replaceAll('{{canonical}}', canonical).replaceAll('{{image}}', image)
+    .replaceAll('[NEW BRAND NAME]', () => config.name);
+  for (const [k, v] of Object.entries(config)) html = html.replaceAll(`{{${k}}}`, () => v);
+  html = html.replaceAll('{{root}}', root);
   html = html.replaceAll(`data-nav="${meta.nav}"`, 'aria-current="page"').replace(/ data-nav="[^"]*"/g, '');
 
-  const left = html.match(/\{\{\w+\}\}/);
-  if (left) throw new Error(`${page}: unknown placeholder ${left[0]}`);
-  mkdirSync(dirname(join(base, page)), { recursive: true });
-  writeFileSync(join(base, page), html);
+  const left = html.match(/\{\{[\w:]+\}\}/);
+  if (left) throw new Error(`${file}: unknown placeholder ${left[0]}`);
+  mkdirSync(dirname(join(base, file)), { recursive: true });
+  writeFileSync(join(base, file), html);
 }
 
 writeFileSync(join(base, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(join(base, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /tools/\nDisallow: /docs/\n\nSitemap: ${config.url}/sitemap.xml\n`);
+writeFileSync(join(base, 'robots.txt'), `# All search and AI search crawlers may read the site, including OAI-SearchBot (ChatGPT search).\nUser-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /tools/\nDisallow: /docs/\n\nSitemap: ${config.url}/sitemap.xml\n`);
 
 // Hero photos as text, used only when index.html is opened straight from disk.
 const heroDir = join(base, 'assets/images/hero');
@@ -59,14 +87,17 @@ if (existsSync(heroDir)) {
   writeFileSync(join(base, 'assets/js/hero-photos.js'), `/* Generated by tools/build.mjs from assets/images/hero. Not loaded on a live site. */\nwindow.HeroPhotos = ${JSON.stringify(photos, null, 1)};\n`);
 }
 
-// Report links that point at files which do not exist yet.
+// Report links that point at files which do not exist.
 const missing = new Set();
-for (const page of pages) {
-  const dir = dirname(join(base, page));
-  for (const [, ref] of read(page).matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {
+for (const { file } of pages) {
+  const dir = dirname(join(base, file));
+  for (const [, ref] of read(file).matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {
     if (/^(https?:|mailto:|tel:|data:)/.test(ref)) continue;
-    if (!existsSync(join(dir, ref))) missing.add(relative(base, join(dir, ref)).replaceAll('\\', '/'));
+    const target = ref.startsWith('/') ? join(base, ref) : join(dir, ref);
+    if (!existsSync(target)) missing.add(`${relative(base, target).replaceAll('\\', '/')}  (from ${file})`);
   }
 }
 console.log(`Built ${pages.length} page(s).`);
-if (missing.size) console.log(`Linked but not built yet (${missing.size}):\n  ${[...missing].sort().join('\n  ')}`);
+if (missing.size) console.log(`Broken links (${missing.size}):\n  ${[...missing].sort().join('\n  ')}`);
+if (waiting.length && process.argv.includes('--waiting')) console.log(`Left out until you supply the details (${waiting.length}):\n  ${waiting.join('\n  ')}`);
+else if (waiting.length) console.log(`${waiting.length} unfinished details are hidden. List them with: node tools/build.mjs --waiting`);

@@ -343,3 +343,7 @@ Size: 1200 x 630 · Alt text: The Bandra-Worli Sea Link at night
 ```text
 The Bandra-Worli Sea Link in Mumbai at night with one tall white cable-stayed pylon and a huge glowing red sun disc behind it, dark water with red reflections. Wide composition with the subject in the right 45% of the frame and the left side dark and empty for a headline. Premium 3D render, smooth matte materials with soft glossy highlights, cinematic studio lighting, near-black violet background (#060010), accent colours taxi yellow (#ffc833) and warm red (#d9341f), subtle violet rim light, simple Art Deco shapes, clean composition, sharp focus, high detail. No text, no letters, no logos, no watermark.
 ```
+
+## Renamed pictures
+
+Some pictures moved when the services changed: `blog/google-ads-budget-mumbai` is now `blog/website-cost-mumbai`, `blog/digital-marketing-cost-mumbai` is `blog/wordpress-vs-shopify`, `blog/seo-or-google-ads` is `blog/wordpress-vs-custom-website`, `about/city-values` is `services/ecommerce-website`, `services/conversion-rate-optimization` is `services/website-redesign`, `services/technical-seo` is `services/website-development`, and `services/seo-services` is `services/seo`.

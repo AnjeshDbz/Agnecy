@@ -5,3 +5,6 @@ Thumbs.db
 .env*
 # full-size picture originals; the site uses the WebP versions in the subfolders
 assets/images/*.png
+
+# Private planning notes
+docs/plan/

@@ -5,7 +5,7 @@
    window.HeroArt.paint(ctx, width, height, index)
    ========================================================================== */
 (function () {
-  const C = { ink: '#0b0617', ink2: '#1f1833', paper: '#f5f2fc', foam: '#bfe3d8', blush: '#f8cabf', sky: '#bcd6f2', taxi: '#ffc833', red: '#e23b24', sea2: '#2b8f86' };
+  const C = { ink: '#100430', ink2: '#26184f', paper: '#ffffff', foam: '#00ff01', blush: '#ffbc7d', sky: '#b9a6ff', taxi: '#ff9201', red: '#ff9201', sea2: '#7d5cf0' };
   const TAU = Math.PI * 2;
 
   // Every scene uses local units: origin on the ground line, y up, about 1 unit tall.
@@ -32,14 +32,14 @@
   // 1. Bandra-Worli Sea Link at sunrise
   function seaLink(ctx, moon) {
     const k = kit(ctx);
-    const line = C.paper, disc = moon ? C.taxi : C.red, halo = moon ? '255,200,51' : '226,59,36';
+    const line = C.paper, disc = moon ? C.taxi : C.red, halo = moon ? '255,146,1' : '255,146,1';
     k.ring(.02, .4, .5, `rgba(${halo},.16)`, .035);
     k.ring(.02, .4, .41, `rgba(${halo},.3)`, .035);
     k.glow(disc, 90); k.disc(.02, .4, .32, disc); k.dark();
     // skyline
     const towers = [[-.62, .1, .16], [-.5, .07, .22], [-.41, .09, .14], [.36, .08, .2], [.46, .1, .28], [.58, .07, .18], [.68, .12, .24], [.83, .08, .33], [.93, .1, .2], [1.06, .08, .27], [1.2, .1, .17]];
     towers.forEach(t => k.rect(t[0], 0, t[1], t[2], '#1a1c3a'));
-    towers.forEach((t, i) => { for (let y = .03; y < t[2] - .03; y += .035) if ((i * 7 + Math.round(y * 200)) % 3) k.rect(t[0] + .015 + (i % 2) * .02, y, .012, .012, 'rgba(255,200,51,.55)'); });
+    towers.forEach((t, i) => { for (let y = .03; y < t[2] - .03; y += .035) if ((i * 7 + Math.round(y * 200)) % 3) k.rect(t[0] + .015 + (i % 2) * .02, y, .012, .012, 'rgba(255,146,1,.55)'); });
     // sea
     k.rect(-6, -1, 12, 1.02, '#070a1c');
     for (let i = 0; i < 6; i++) k.rect(-.3 + i * .045, -.05 - i * .035, .64 - i * .09, .011, disc, .006);
@@ -67,7 +67,7 @@
     const k = kit(ctx);
     k.rays(0, .02, .43, 6, 28, '#241706', 0, Math.PI);
     k.glow(C.taxi, 80); k.disc(0, .28, .4, C.taxi); k.dark();
-    k.rect(-6, -1, 12, 1, '#0b0617');
+    k.rect(-6, -1, 12, 1, '#100430');
     k.rect(-6, -.004, 12, .005, '#4a3512');
     for (let i = -12; i < 14; i++) k.rect(i * .34, -.13, .18, .014, C.paper);
     // body
@@ -80,7 +80,7 @@
     // roof + pillars
     ctx.fillStyle = C.taxi;
     ctx.beginPath(); ctx.moveTo(-.285, -.265); ctx.lineTo(-.18, -.425); ctx.quadraticCurveTo(-.165, -.45, -.13, -.45); ctx.lineTo(.2, -.45); ctx.quadraticCurveTo(.235, -.45, .25, -.425); ctx.lineTo(.335, -.265); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#0b0617'; ctx.lineWidth = .012; ctx.stroke();
+    ctx.strokeStyle = '#100430'; ctx.lineWidth = .012; ctx.stroke();
     // glass
     k.poly([[-.235, .275], [-.15, .41], [.0, .41], [.0, .275]], C.sky);
     k.poly([[.03, .275], [.03, .41], [.195, .41], [.275, .275]], C.sky);
@@ -151,7 +151,7 @@
     k.rect(-.257, .468, .224, .174, C.sky, .022); k.rect(.033, .468, .224, .174, C.sky, .022);
     k.poly([[-.2, .468], [-.12, .642], [-.07, .642], [-.15, .468]], '#e6f0fb'); k.poly([[.09, .468], [.17, .642], [.22, .642], [.14, .468]], '#e6f0fb');
     // lamps, coupler, skirt
-    [[-.225], [.225]].forEach(p => { k.disc(p[0], .34, .046, C.ink); k.glow('#ffe9a8', 70); k.disc(p[0], .34, .033, '#fff3c9'); k.disc(p[0], .34, .033, '#fff3c9'); k.dark(); });
+    [[-.225], [.225]].forEach(p => { k.disc(p[0], .34, .046, C.ink); k.glow('#ffe0b8', 70); k.disc(p[0], .34, .033, '#fff3c9'); k.disc(p[0], .34, .033, '#fff3c9'); k.dark(); });
     k.rect(-.31, .08, .62, .09, C.ink2); k.rect(-.055, .055, .11, .09, C.ink, .012); k.disc(0, .1, .024, '#c5d2d8');
     k.rect(-.24, .185, .1, .03, C.ink, .006); k.rect(.14, .185, .1, .03, C.ink, .006);
     // signal
@@ -182,7 +182,7 @@
        the bottom right to clear the headline. Tall screens: the subject sits in the
        lower part (tall = share of the height). Both fade into the sky. */
     photo(ctx, w, h, img, { x = .5, y = .5, tall = .5, zoom = 1 }) {
-      const iw = img.naturalWidth, ih = img.naturalHeight, wide = w / h > 1.05, sky = '#05010f';
+      const iw = img.naturalWidth, ih = img.naturalHeight, wide = w / h > 1.05, sky = '#0b0124';
       const back = wide && zoom < 1;
       const s = wide ? Math.max(w / iw, h / ih) * zoom : Math.max(h * tall / ih, w / iw);
       const left = back ? w - iw * s : Math.min(0, Math.max(w - iw * s, w * (wide ? x : .5) - iw * s * x));
@@ -196,18 +196,18 @@
       }
       if (wide) { // quiet the left side behind the text
         const g = ctx.createLinearGradient(0, 0, w * .52, 0);
-        g.addColorStop(0, 'rgba(5, 1, 15, .62)'); g.addColorStop(.6, 'rgba(5, 1, 15, .5)'); g.addColorStop(1, 'rgba(5, 1, 15, 0)');
+        g.addColorStop(0, 'rgba(11, 1, 36, .62)'); g.addColorStop(.6, 'rgba(11, 1, 36, .5)'); g.addColorStop(1, 'rgba(11, 1, 36, 0)');
         ctx.fillStyle = g; ctx.fillRect(0, 0, w * .52, h);
       }
       if (top > 0) {
         const g = ctx.createLinearGradient(0, top, 0, top + ih * s * .3);
-        g.addColorStop(0, sky); g.addColorStop(1, 'rgba(5, 1, 15, 0)');
+        g.addColorStop(0, sky); g.addColorStop(1, 'rgba(11, 1, 36, 0)');
         ctx.fillStyle = g; ctx.fillRect(0, top - 1, w, ih * s * .3 + 1);
       }
     },
     paintNight(ctx, w, h) {
       const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#060010'); g.addColorStop(1, '#241a52');
+      g.addColorStop(0, '#0b0124'); g.addColorStop(1, '#241a52');
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
       ctx.translate(w * .5, h * .84); ctx.scale(h * .72, h * .72);
       seaLink(ctx, true);

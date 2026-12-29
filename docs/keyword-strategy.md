@@ -1,5 +1,7 @@
 # Keyword strategy: Mumbai
 
+> **Replaced on 29 December 2026** by a newer keyword plan. Kept for reference only.
+
 **Checked:** a small sample of live search results (December 2026).
 **Not checked:** search volume and difficulty. Those need Google Keyword Planner, Ahrefs or Semrush. Add the figures before finalising; none are estimated here.
 

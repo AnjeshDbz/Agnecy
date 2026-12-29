@@ -114,7 +114,7 @@
       c.width = canvas.width; c.height = canvas.height;
       const ctx = c.getContext('2d'), photo = photoFor(i);
       if (photo?.ready) art.photo(ctx, c.width, c.height, photo.img, slides[i]);
-      else if (photo && !photo.failed) { ctx.fillStyle = '#05010f'; ctx.fillRect(0, 0, c.width, c.height); } // still loading
+      else if (photo && !photo.failed) { ctx.fillStyle = '#0b0124'; ctx.fillRect(0, 0, c.width, c.height); } // still loading
       else art.paint(ctx, c.width, c.height, i);
       if (gl) { gl.bindTexture(gl.TEXTURE_2D, textures[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); }
       painted[i] = true;
@@ -266,24 +266,41 @@
   /* ======================= Flex carousel ======================= */
   $$('[data-flex]').forEach(root => {
     const slides = $$('.flex__slide', root), box = root.parentElement;
+    const swipe = matchMedia('(max-width: 1023px)');   // phones and tablets scroll natively
     let active = 0, timer, start = null, swiped = false;
-    const show = i => {
+    const mark = i => {
       active = mod(i, slides.length);
       slides.forEach((s, k) => s.classList.toggle('is-active', k === active));
       $('[data-flex-status]', box).textContent = `Project ${active + 1} of ${slides.length}`;
     };
+    const show = i => {
+      mark(i);
+      if (swipe.matches) root.scrollTo({ left: slides[active].offsetLeft - slides[0].offsetLeft, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    root.addEventListener('scroll', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!swipe.matches) return;
+        const atEnd = root.scrollLeft >= root.scrollWidth - root.clientWidth - 4;
+        const step = slides[1].offsetLeft - slides[0].offsetLeft;
+        // the last cards can share the final scroll position on wide tablets
+        if (atEnd && active * step >= root.scrollLeft - 4) return;
+        mark(atEnd ? slides.length - 1 : Math.round(root.scrollLeft / step));
+      }, 90);
+    }, { passive: true });
     slides.forEach((s, i) => {
       s.draggable = false;
       s.addEventListener('focus', () => s.matches(':focus-visible') && show(i));
       if (hover) {
-        s.addEventListener('pointerenter', () => { timer = setTimeout(() => show(i), 140); });
+        s.addEventListener('pointerenter', () => { if (!swipe.matches) timer = setTimeout(() => show(i), 140); });
         s.addEventListener('pointerleave', () => clearTimeout(timer));
       }
       s.addEventListener('click', e => {
+        if (swipe.matches) return;
         if (swiped || i !== active) { e.preventDefault(); if (!swiped) show(i); }
       });
     });
-    root.addEventListener('pointerdown', e => { start = e.clientX; swiped = false; });
+    root.addEventListener('pointerdown', e => { if (swipe.matches) return; start = e.clientX; swiped = false; });
     root.addEventListener('pointermove', e => {
       if (start === null || Math.abs(e.clientX - start) < 45) return;
       swiped = true; clearTimeout(timer);
@@ -293,7 +310,68 @@
     ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { start = null; }));
     $('.arrow--prev', box).addEventListener('click', () => show(active - 1));
     $('.arrow--next', box).addEventListener('click', () => show(active + 1));
-    show(0);
+    mark(0);
+    swipe.addEventListener('change', () => { root.scrollLeft = 0; mark(0); });
+  });
+
+  /* ======================= Client quotes ======================= */
+  $$('[data-quotes]').forEach(root => {
+    const slides = $$('.quote', root), nav = root.nextElementSibling, status = $('[data-quotes-status]', nav);
+    let active = -1, timer, drag = null;
+    const centre = s => s.offsetLeft + s.offsetWidth / 2 - root.clientWidth / 2;
+    const nearest = () => slides.reduce((best, s, i) =>
+      Math.abs(centre(s) - root.scrollLeft) < Math.abs(centre(slides[best]) - root.scrollLeft) ? i : best, 0);
+    const dots = slides.map((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', `Show quote ${i + 1}`);
+      b.addEventListener('click', () => show(i));
+      $('.quotes__dots', nav).append(b);
+      return b;
+    });
+    const mark = i => {
+      if (i === active) return;
+      const first = active < 0;
+      active = i;
+      slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      dots.forEach((d, k) => k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+      if (!first) status.textContent = `Quote ${i + 1} of ${slides.length}`;
+    };
+    const show = i => {
+      i = mod(i, slides.length);
+      root.scrollTo({ left: centre(slides[i]), behavior: reduced ? 'auto' : 'smooth' });
+      mark(i);
+    };
+    root.addEventListener('scroll', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (!drag) { root.classList.remove('is-dragging'); mark(nearest()); } }, 110);
+    }, { passive: true });
+    // touch scrolls natively; a mouse gets drag
+    root.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button === 0) drag = { x: e.clientX, left: root.scrollLeft, from: active };
+    });
+    addEventListener('pointermove', e => {
+      if (!drag) return;
+      if (Math.abs(e.clientX - drag.x) > 4) root.classList.add('is-dragging');
+      root.scrollLeft = drag.left - (e.clientX - drag.x);
+    });
+    ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, { from } = drag;
+      drag = null;
+      if (Math.abs(dx) <= 4) return;
+      const near = nearest(); // a short flick still moves one card
+      show(near === from && Math.abs(dx) > 50 ? clamp(from - Math.sign(dx), 0, slides.length - 1) : near);
+      clearTimeout(timer);
+      timer = setTimeout(() => root.classList.remove('is-dragging'), 700);
+    }));
+    root.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); show(active + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    $('.arrow--prev', nav).addEventListener('click', () => show(active - 1));
+    $('.arrow--next', nav).addEventListener('click', () => show(active + 1));
+    addEventListener('resize', () => { root.scrollLeft = centre(slides[active]); });
+    mark(0);
   });
 
   /* ======================= Circular gallery ======================= */

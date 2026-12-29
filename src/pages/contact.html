@@ -1,0 +1,63 @@
+<!--{
+  "title": "Contact Us to Start a Project | [NEW BRAND NAME]",
+  "description": "Tell us about your website, SEO or social media project. Send the form, call or message on WhatsApp, and see what happens after you get in touch.",
+  "nav": "contact", "short": "Contact", "crumbs": []
+}-->
+<section class="phero phero--contact">
+  <div class="halo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap contact">
+    <div class="contact__side">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{root}}index.html">Home</a></li><li aria-current="page">Contact</li></ol></nav>
+      <h1>Tell us about your project</h1>
+      <p class="lead">You do not need a full brief. Tell us what your business does and what you want to change.</p>
+      <ul class="contact__ways">
+        <li class="is-main"><a href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener"><span>Fastest</span><b>Chat on WhatsApp</b><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="tel:{{phoneLink}}"><span>Call</span><b>{{phoneDisplay}}</b></a></li>
+        <li><a href="mailto:{{email}}"><span>Email</span><b>{{email}}</b></a></li>
+      </ul>
+      <p class="contact__where">Based in Mumbai, Maharashtra</p>
+    </div>
+    <form class="form" data-form data-endpoint="{{formEndpoint}}" data-done="{{root}}thank-you.html" novalidate>
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required data-error="Add your name so we know who to ask for."></div>
+      <div class="form__pair">
+        <div class="field"><label for="f-phone">Phone or WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-either"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-either"></div>
+      </div>
+      <p class="form__hint" id="f-either">Fill in at least one of these two.</p>
+      <div class="form__pair">
+        <div class="field"><label for="f-company">Company <small>optional</small></label><input id="f-company" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="f-site">Website <small>optional</small></label><input id="f-site" name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.com"></div>
+      </div>
+      <div class="field"><label for="f-service">What do you need?</label><select id="f-service" name="service"><option value="">Not sure yet</option>{{list:options}}</select></div>
+      <div class="field"><label for="f-message">What is not working, or what do you want to build?</label><textarea id="f-message" name="message" rows="5" required data-error="Tell us in a line or two what you need."></textarea></div>
+      <button class="btn btn--specular" type="submit">Send enquiry <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="form__hint">We use these details only to reply to you. See our <a href="{{root}}privacy-policy.html">privacy policy</a>.</p>
+      <p class="form__status" role="status" data-status></p>
+    </form>
+  </div>
+</section>
+
+<section class="section section--glow">
+  <div class="wrap split">
+    <div class="split__head"><h2 data-fade>What happens next</h2></div>
+    <div class="split__body rich"><ol class="steps">
+      <li data-rise><h3>We read and reply</h3><p>A person reads your message and writes back.</p></li>
+      <li data-rise><h3>We ask a few questions</h3><p>Usually on a short call.</p></li>
+      <li data-rise><h3>You get it in writing</h3><p>A clear scope, price and start date.</p></li>
+      <li data-rise><h3>You decide</h3><p>Compare it, change it or say no.</p></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="wrap band band--map" data-rise>
+  <img src="{{root}}assets/images/contact/mumbai-map.webp" width="1376" height="768" loading="lazy" alt="A dark model map of Mumbai with a red pin">
+  <div class="band__text"><h2>Based in Mumbai</h2><p>Our office address and directions will be added here.</p></div>
+</section>
+
+<section class="section"><div class="wrap faq__grid">
+  <div class="faq__side"><h2 data-fade>Before you write</h2><p class="lead">Two things people often ask.</p></div>
+  <div class="faq">
+    <details><summary><h3>What should I prepare?</h3></summary><div class="faq__body"><p>Your website address, two or three sites you like and the date you need it by. None of these are essential.</p></div></details>
+    <details><summary><h3>Which service should I choose?</h3></summary><div class="faq__body"><p>Leave it on "Not sure yet" and describe the problem. You can also <a href="{{root}}services.html">find your starting point</a> on the services page.</p></div></details>
+  </div>
+</div></section>

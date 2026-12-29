@@ -27,8 +27,8 @@
   }
 
   /* ---- Magic bento: shared spotlight, tilt, sparks, click ripple ---- */
-  $$('.bento').forEach(grid => {
-    const cards = $$('.bento__card', grid);
+  $$('.bento, .cards').forEach(grid => {
+    const cards = $$('.bento__card, .card', grid);
     if (hover) {
       grid.addEventListener('pointermove', e => cards.forEach(card => {
         const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -38,7 +38,7 @@
       }));
       grid.addEventListener('pointerleave', () => cards.forEach(c => c.style.setProperty('--glow', 0)));
     }
-    if (reduced) return;
+    if (reduced || grid.matches('.cards')) return; // plain cards only get the spotlight
     cards.forEach(card => {
       if (hover) {
         const sparks = [];
@@ -127,7 +127,7 @@
   /* ---- Swarm cursor: particles trail the pointer and orbit hovered buttons ---- */
   $$('[data-swarm]').forEach(section => {
     if (reduced) return;
-    const canvas = $('canvas', section), palette = ['#ffc833', '#ffc833', '#f8cabf', '#bfe3d8', '#ee4a33'];
+    const canvas = $('canvas', section), palette = ['#ff9201', '#ff9201', '#ffbc7d', '#00ff01', '#7d5cf0'];
     const N = hover ? 320 : 90;
     let g, target = null, hot = null;
     const p = Array.from({ length: N }, (_, i) => ({ x: 0, y: 0, vx: 0, vy: 0, a: Math.random() * 6.283, r: Math.sqrt(Math.random()), k: 2.4 + Math.random() * 5, s: 1 + Math.random() * 2.1, c: palette[i % palette.length] }));
