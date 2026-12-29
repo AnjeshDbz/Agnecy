@@ -1,4 +1,6 @@
-# [NEW BRAND NAME]: agency website
+# Naka Digital: agency website
+
+"Naka Digital" is a dummy name until the real one is decided.
 
 Static, multi-page HTML site for a Mumbai digital marketing agency. HTML, CSS and vanilla JavaScript only: no frameworks, no animation library, no backend.
 
