@@ -10,6 +10,12 @@ Static, multi-page HTML site for a Mumbai digital marketing agency. HTML, CSS an
 
 Double-click `index.html`. For a local server (closer to production): `npx serve .`
 
+## Demo on GitHub Pages
+
+The `main` branch is published at https://anjeshdbz.github.io/Agnecy/. Each push updates it. `.nojekyll` makes GitHub serve the files as they are.
+
+While `demo` is `true` in `src/site.config.json`, every page asks search engines not to list it. For the real launch, set `demo` to `false` and `url` to the real domain, then rebuild.
+
 ## Edit it
 
 Every page shares one header, footer and `<head>`. Edit the sources, then rebuild (needs Node 20+, no packages):

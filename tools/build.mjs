@@ -38,9 +38,10 @@ const pages = [
 ];
 
 const urls = [];
+const basePath = new URL(`${config.url}/`).pathname; // "/Agnecy/" on GitHub Pages, "/" on an own domain
 for (const { file, meta, body: raw } of pages) {
   const body = raw.replace(/\{\{list:(\w+)\}\}/g, (_, kind) => renderPage.list(kind, site));
-  const root = meta.absolute ? '/' : '../'.repeat(file.split('/').length - 1);
+  const root = meta.absolute ? basePath : '../'.repeat(file.split('/').length - 1);
   const canonical = `${config.url}/${file === 'index.html' ? '' : file}`;
   if (!meta.noindex) urls.push(canonical);
 
@@ -62,7 +63,7 @@ for (const { file, meta, body: raw } of pages) {
   let html = `${head}${header}${body}${footer}`
     .replace('{{schema}}', () => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c'))
     .replace('{{scripts}}', () => scripts.map(s => `<script src="{{root}}assets/js/${s}.js" defer></script>`).join('\n  '))
-    .replace('{{robots}}', () => meta.noindex ? '<meta name="robots" content="noindex">\n  ' : '')
+    .replace('{{robots}}', () => meta.noindex || config.demo ? '<meta name="robots" content="noindex">\n  ' : '')
     .replace('{{ogtype}}', meta.layout === 'article' ? 'article' : 'website')
     .replaceAll('{{title}}', () => esc(meta.title)).replaceAll('{{description}}', () => esc(meta.description))
     .replaceAll('{{canonical}}', canonical).replaceAll('{{image}}', image)
@@ -93,7 +94,7 @@ for (const { file } of pages) {
   const dir = dirname(join(base, file));
   for (const [, ref] of read(file).matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {
     if (/^(https?:|mailto:|tel:|data:)/.test(ref)) continue;
-    const target = ref.startsWith('/') ? join(base, ref) : join(dir, ref);
+    const target = ref.startsWith('/') ? join(base, ref.replace(basePath, '/')) : join(dir, ref);
     if (!existsSync(target)) missing.add(`${relative(base, target).replaceAll('\\', '/')}  (from ${file})`);
   }
 }
