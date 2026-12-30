@@ -212,5 +212,5 @@
   }
 
   // the index staggers the intro across a row of cards
-  $$('.card, .pixel, .chapter').forEach(card => pixelCard(card, Array.from(card.parentElement.children).indexOf(card) % 4));
+  $$('.card, .pixel, .chapter, .metric').forEach(card => pixelCard(card, Array.from(card.parentElement.children).indexOf(card) % 4));
 })();

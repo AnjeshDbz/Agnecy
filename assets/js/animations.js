@@ -61,6 +61,15 @@
     addEventListener('resize', queue);
   });
 
+  /* ---- Results: each small picture draws itself when its card is seen ---- */
+  $$('[data-metrics] .metric').forEach(card => {
+    card.classList.add('is-waiting');
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect(); card.classList.remove('is-waiting');
+    }, { threshold: .35 }).observe(card);
+  });
+
   /* ---- Scroll-filled statement ---- */
   $$('[data-fill]').forEach(el => {
     const words = [];

@@ -17,8 +17,6 @@
 
   .section-head--split, .intro__grid, .tools__grid, .faq__grid { grid-template-columns: 1fr; }
   .faq__side { position: static; }
-  .report { grid-template-columns: 1fr; }
-  .report__sheet { min-height: 0; }
   .tools__copy { padding-bottom: 0; }
 
   /* the line map turns vertical */

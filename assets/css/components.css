@@ -234,13 +234,6 @@ html:not(.js) .gooey__link[aria-current="page"] { background: #3b2a78; }
 .spiral__item b { display: grid; place-items: center; border-radius: 8px; background: #fff; color: var(--ink); font-size: 1.1rem; }
 
 /* ---------- Indicator board (reporting) ---------- */
-.report { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
-.report__sheet { --tone: var(--accent); min-height: 430px; }
-.report__chart { width: 100%; height: auto; overflow: visible; }
-.report__key { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: .8rem; font-size: var(--fs-small); }
-.report__key span { display: inline-flex; align-items: center; gap: .55rem; }
-.report__key i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent-2); }
-.report__key span + span i { background: var(--accent); }
 .board { width: 100%; border-collapse: collapse; line-height: 1.45; }
 .board th, .board td { text-align: left; padding: 1.15rem 1.2rem 1.15rem 0; vertical-align: middle; }
 .board thead th { font: 500 var(--fs-small)/1.2 var(--body); color: var(--text-soft); padding-block: 0 .8rem; }

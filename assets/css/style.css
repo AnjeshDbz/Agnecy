@@ -93,7 +93,6 @@ h3 { font-size: var(--fs-h3); line-height: 1.12; letter-spacing: -.012em; }
 /* raised sheet: a lighter surface that slides over the section before it */
 .sheet-up { position: relative; z-index: 2; margin-top: clamp(-3.5rem, -4vw, -2rem); border-radius: clamp(28px, 4vw, 56px); background: var(--ink-2); box-shadow: inset 0 1px 0 var(--line-light); }
 .sheet-up--flat { margin-top: 0; }
-.sheet-up .report__sheet { background: var(--ink); }
 .section-head { display: grid; gap: 1.25rem; margin-bottom: clamp(2.25rem, 4vw, 4rem); }
 .section-head--split { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 2rem 4rem; }
 
