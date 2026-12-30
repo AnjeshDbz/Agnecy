@@ -146,11 +146,11 @@
       });
     }
     whileVisible(section, (dt, t) => {
-      // idle: roam the right half, clear of the headline
-      const home = target || { x: g.w * (.72 + .17 * Math.sin(t * .4)), y: g.h * (.48 + .26 * Math.sin(t * .63)) };
+      // idle: roam the right half, clear of the headline (above it on phones)
+      const home = target || (g.w < 768 ? { x: g.w * (.72 + .1 * Math.sin(t * .4)), y: 70 + 14 * Math.sin(t * .63) } : { x: g.w * (.72 + .17 * Math.sin(t * .4)), y: g.h * (.48 + .26 * Math.sin(t * .63)) });
       let hx = 0, hy = 0;
       if (hot) { const r = hot.getBoundingClientRect(), c = canvas.getBoundingClientRect(); home.x = r.left - c.left + r.width / 2; home.y = r.top - c.top + r.height / 2; hx = r.width / 2 + 16; hy = r.height / 2 + 16; }
-      const spread = target ? 105 : Math.min(200, g.w * .28), damp = Math.exp(-3.4 * dt);
+      const spread = target ? 105 : g.w < 768 ? 62 : Math.min(200, g.w * .28), damp = Math.exp(-3.4 * dt);
       const { ctx } = g;
       ctx.clearRect(0, 0, g.w, g.h);
       ctx.lineCap = 'round';

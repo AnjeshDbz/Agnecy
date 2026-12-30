@@ -1,7 +1,7 @@
 /* ==========================================================================
    style.css: design tokens, base elements, layout, page sections
    Theme:   dark, violet-black surfaces with thin light borders (ReactBits look)
-   Accents: taxi yellow and BEST-bus red, with Art Deco pastels as highlights
+   Accents: orange and neon green
    Type:    Quicksand; Anek Devanagari for the footer word
    ========================================================================== */
 
@@ -48,6 +48,7 @@
 
   /* motion */
   --ease: cubic-bezier(.2, .8, .2, 1);
+  --arrow-ne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E");
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -70,8 +71,8 @@ h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--display);
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.022em;
+  line-height: 1.06;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
 h2 { font-size: var(--fs-h2); }
@@ -88,6 +89,10 @@ h3 { font-size: var(--fs-h3); line-height: 1.12; letter-spacing: -.012em; }
 .skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 200; padding: .75rem 1.25rem; background: var(--ink); color: #fff; border-radius: var(--r-s); }
 .skip-link:focus { top: 1rem; }
 .note { font-size: var(--fs-small); color: var(--text-soft); }
+/* raised sheet: a lighter surface that slides over the section before it */
+.sheet-up { position: relative; z-index: 2; margin-top: clamp(-3.5rem, -4vw, -2rem); border-radius: clamp(28px, 4vw, 56px); background: var(--ink-2); box-shadow: inset 0 1px 0 var(--line-light); }
+.sheet-up--flat { margin-top: 0; }
+.sheet-up .report__sheet, .sheet-up .bento__card { background: var(--ink); }
 .section-head { display: grid; gap: 1.25rem; margin-bottom: clamp(2.25rem, 4vw, 4rem); }
 .section-head--split { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 2rem 4rem; }
 
@@ -97,7 +102,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.12; letter-spacing: -.012em; }
 .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .hero__inner { min-height: inherit; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--header-h) + 1.5rem) 7rem; pointer-events: none; }
 .hero__inner a, .hero__inner button { pointer-events: auto; }
-.hero h1 { font-size: var(--fs-hero); font-weight: 700; line-height: .94; max-width: 9.8em; }
+.hero h1 { font-size: var(--fs-hero); font-weight: 700; line-height: 1; max-width: 12em; }
 .hero h1 .swap { display: block; position: relative; }
 .hero h1 .swap span { display: inline-block; padding-bottom: .06em; border-bottom: .085em solid var(--accent); }
 .hero__sub { margin-top: 1.6rem; max-width: 33rem; font-size: var(--fs-lead); line-height: 1.5; min-height: 4.6em; }
@@ -116,7 +121,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.12; letter-spacing: -.012em; }
 .intro { background: radial-gradient(45% 70% at 76% 50%, rgba(125, 92, 240, .2), transparent 72%); }
 .intro__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .intro__copy { display: grid; gap: 1.8rem; justify-items: start; }
-.intro__statement { font-size: calc(var(--fs-statement) * 1.08); line-height: 1.18; }
+.intro__statement { font-size: calc(var(--fs-statement) * 1.2); line-height: 1.14; }
 .intro__statement em { display: block; margin-top: .5em; font-style: normal; color: var(--accent); }
 .table { position: relative; width: 100%; max-width: 640px; aspect-ratio: 1; margin-inline: auto; }
 .table img { width: 100%; height: 100%; object-fit: cover; -webkit-mask: radial-gradient(circle closest-side, #000 95%, transparent); mask: radial-gradient(circle closest-side, #000 95%, transparent); }
@@ -130,7 +135,6 @@ h3 { font-size: var(--fs-h3); line-height: 1.12; letter-spacing: -.012em; }
 .table a:hover, .table a:focus-visible { background: var(--accent); color: var(--ink); transform: scale(1.06); }
 
 /* ---------- Work ---------- */
-.gallery-section { padding-bottom: var(--section); overflow: hidden; }
 
 /* ---------- Tools ---------- */
 .tools { background: radial-gradient(60% 70% at 76% 50%, rgba(125, 92, 240, .2), transparent 70%); overflow: hidden; }
@@ -143,7 +147,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.12; letter-spacing: -.012em; }
 .posts__side { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); align-content: space-between; }
 
 /* ---------- Process ---------- */
-.process { background: radial-gradient(55% 80% at 12% 40%, rgba(255, 146, 1, .17), transparent 70%); }
+.process { padding-top: 0; background: radial-gradient(50% 42% at 12% 46%, rgba(255, 146, 1, .13), transparent 72%); }
 
 /* ---------- CTA ---------- */
 .cta { position: relative; overflow: hidden; isolation: isolate; }

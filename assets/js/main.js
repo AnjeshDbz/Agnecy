@@ -89,7 +89,14 @@
   /* Back to top */
   const top = $('.to-top');
   if (top) {
-    addEventListener('scroll', () => top.classList.toggle('is-on', scrollY > innerHeight), { passive: true });
+    // Offered only while scrolling back up, so it never sits on the content being read.
+    let last = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (Math.abs(y - last) < 6) return;
+      top.classList.toggle('is-on', y < last && y > innerHeight);
+      last = y;
+    }, { passive: true });
     top.addEventListener('click', () => {
       scrollTo({ top: 0, behavior: Site.reduced ? 'auto' : 'smooth' });
       $('.logo').focus({ preventScroll: true });

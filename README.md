@@ -71,10 +71,10 @@ Rebuilt from scratch in vanilla JavaScript, with ReactBits as the visual referen
 |---|---|---|
 | Gooey Nav, Card Nav, Flowing Menu | Header, services panel, mobile menu | `navigation.js` |
 | Liquid Drag | Hero | `sliders.js`, `hero-art.js` |
-| Logo Loop, Flex Carousel, Circular Gallery, Infinite Spiral | Clients, work, tools | `sliders.js` |
+| Logo Loop, Flex Carousel, Circular Gallery, Infinite Spiral | Clients, projects, Work page, tools | `sliders.js` |
 | Magic Bento, Spotlight Card, Pixel Card | Services, why us | `interactions.js` |
 | Specular Button, Star Border, Circular Text, Swarm Cursor | Buttons and CTAs | `interactions.js`, `components.css` |
-| Animated Content, Fade Content, Scroll Expand | Scroll effects | `animations.js` |
+| Animated Content, Fade Content, Scroll Expand, scroll-filled statement | Scroll effects | `animations.js` |
 | Animated List | Blog and article sidebar | `pages.js` |
 
 All of them respect `prefers-reduced-motion`, and the content stays readable without JavaScript.

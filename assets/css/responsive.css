@@ -51,10 +51,14 @@
   .sheet__shift span { height: 130px; }
   .bento { grid-template-columns: 1fr; }
   .bento__card:nth-child(n) { grid-column: auto; min-height: 370px; justify-content: flex-end; }
+  .bento { gap: .7rem; }
   .bento__card:nth-child(1) .bento__img, .bento__card:nth-child(6) .bento__img { width: 100%; height: 72%; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
-  .bento__card.bento__card--mini:nth-child(n) { min-height: 124px; justify-content: center; padding: 1.1rem 1.2rem 1.1rem 146px; border-radius: var(--r-m); }
-  .bento__card.bento__card--mini:nth-child(n) .bento__img { width: 128px; height: 100%; -webkit-mask: none; mask: none; }
-  .bento__card--mini p { font-size: var(--fs-small); line-height: 1.45; }
+  /* the first service leads; the rest are rows, so all nine fit in two screens */
+  .bento .bento__card:nth-child(n + 2) { min-height: 128px; justify-content: center; padding: 1.1rem 1.1rem 1.1rem 134px; border-radius: var(--r-m); }
+  .bento .bento__card:nth-child(n + 2) .bento__img { left: 0; right: auto; width: 116px; height: 100%; -webkit-mask: none; mask: none; }
+  .bento .bento__card:nth-child(n + 2) h3 { font-size: var(--fs-h4); }
+  .bento .bento__card:nth-child(n + 2) p { margin-top: .3rem; font-size: var(--fs-small); line-height: 1.4; }
+  .bento .bento__card:nth-child(n + 2) :is(.disc, .bento__more) { display: none; }
   .pixels { grid-template-columns: 1fr; }
   .pixel { min-height: 230px; }
   .pixels > :nth-child(n) { grid-column: auto; }
@@ -66,6 +70,8 @@
   .hero__cta .btn { min-height: 50px; padding-inline: .8rem; flex: 1 1 0; font-size: 1rem; }
   .hero__cta .btn > svg { display: none; }
   .ring { height: 440px; }
+  .flex__nav { gap: .5rem; }
+  .flex__nav .btn { padding-inline: 1rem; }
   .to-top { width: 46px; height: 46px; right: .8rem; bottom: .8rem; }
   .hero__bar { padding-bottom: 1rem; }
   .hero__tabs { width: 100%; justify-content: space-between; }
@@ -98,6 +104,7 @@
   .flex__slide, .flex__slide.is-active { flex: 0 0 min(82%, 400px); scroll-snap-align: start; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
   .flex__slide img { position: static; display: block; width: 100%; height: auto; min-width: 0; aspect-ratio: 1; transform: none; }
   .flex__slide::after { content: none; }
+  .flex__slide .flex__screen { display: none; }
   .flex__info { position: static; display: block; width: 100%; padding: 1.2rem 1.2rem 1.4rem; opacity: 1; transform: none; }
 }
 
