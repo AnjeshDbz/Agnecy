@@ -126,15 +126,15 @@ html:not(.js) .gooey__link[aria-current="page"] { background: #3b2a78; }
 /* ---------- Magic bento + spotlight ---------- */
 
 /* ---------- Pixel cards ---------- */
-.pixels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-.pixel { position: relative; isolation: isolate; overflow: hidden; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: 1.7rem; border-radius: var(--r-l); background: var(--ink-2); border: 1px solid var(--line); }
-.pixel canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; -webkit-mask: linear-gradient(#000 38%, rgba(0, 0, 0, .13) 58%); mask: linear-gradient(#000 38%, rgba(0, 0, 0, .13) 58%); }
-.pixel:nth-child(2) { grid-column: span 2; }
-.pixel:nth-child(2) p { max-width: 48ch; }
-.pixel svg { width: 64px; height: 64px; }
-.pixel p { margin-top: .8rem; color: var(--text-soft); }
+/* React Bits PixelCard, in the site's purple. The pixels are drawn by pixel-card.js */
+.pixel-card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--pixel-radius, 24px); -webkit-tap-highlight-color: transparent; }
+.pixel-card__canvas { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.pixel-card::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .07); transition: box-shadow .26s ease; }
+.pixel-card[data-active]::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), inset 0 1px 0 rgba(255, 255, 255, .07); }
+.pixel { display: flex; flex-direction: column; justify-content: space-between; gap: 2.4rem; min-height: 290px; padding: 1.7rem; border-radius: 24px; background: linear-gradient(rgba(31, 16, 77, .9), rgba(16, 5, 45, .95)); }
+.pixel svg { width: 60px; height: 60px; }
+.pixel p { margin-top: .6rem; color: var(--text-soft); }
 
-/* ---------- Flex carousel ---------- */
 .flex { display: flex; gap: .7rem; height: clamp(440px, 46vw, 660px); touch-action: pan-y; }
 .flex__slide { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; contain: layout paint; border-radius: var(--r-l); background: var(--ink); color: #fff; text-decoration: none; transition: flex-grow .75s var(--ease); -webkit-user-drag: none; }
 .flex__slide.is-active { flex-grow: 7.5; }

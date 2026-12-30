@@ -59,7 +59,7 @@ for (const { file, meta, body: raw } of pages) {
     ...(meta.layout === 'article' ? [{ '@type': 'Article', headline: meta.h1, description: meta.description, image, datePublished: meta.date, dateModified: meta.updated || meta.date, author: org, publisher: org, mainEntityOfPage: canonical, inLanguage: 'en-IN' }] : []),
     ...(faqs.length ? [{ '@type': 'FAQPage', '@id': `${canonical}#faq`, mainEntity: faqs }] : [])
   ];
-  const scripts = ['main', 'navigation', ...(meta.scripts || []), 'interactions', 'animations', 'pages'];
+  const scripts = ['main', 'navigation', ...(meta.scripts || []), 'interactions', 'pixel-card', 'animations', 'pages'];
 
   let html = `${head}${header}${body}${footer}`
     .replace('{{schema}}', () => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c'))

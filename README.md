@@ -74,7 +74,8 @@ Rebuilt from scratch in vanilla JavaScript, with ReactBits as the visual referen
 | Gooey Nav, Card Nav, Flowing Menu | Header, services panel, mobile menu | `navigation.js` |
 | Liquid Drag | Hero | `sliders.js`, `hero-art.js` |
 | Logo Loop, Flex Carousel, Circular Gallery, Infinite Spiral | Clients, projects, Work page, tools | `sliders.js` |
-| Magic Bento, Spotlight Card, Pixel Card | Card grids on inner pages, why us | `interactions.js` |
+| Pixel Card | Service cards, why us, card grids on inner pages | `pixel-card.js` (settings at the top) |
+| Spotlight Card | Example panels in How we work | `interactions.js` |
 | Specular Button, Star Border, Circular Text, Swarm Cursor | Buttons and CTAs | `interactions.js`, `components.css` |
 | Animated Content, Fade Content, Scroll Expand, scroll-filled statement, stacked service chapters | Scroll effects | `animations.js` |
 | Animated List | Blog and article sidebar | `pages.js` |

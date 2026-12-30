@@ -141,13 +141,11 @@ code { padding: .1em .4em; border-radius: 6px; background: var(--ink-3); font-si
 .steps li:last-child::before { background: var(--accent-2); }
 .steps p { margin-top: .5rem; color: var(--text-soft); }
 
-/* ---------- Cards (spotlight border from interactions.js) ---------- */
+/* ---------- Cards (pixels from pixel-card.js) ---------- */
 .cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
-.card { --x: 50%; --y: 50%; --glow: 0; --hue: 255, 146, 1; grid-column: span 2; position: relative; isolation: isolate; overflow: hidden; padding: clamp(1.4rem, 2.2vw, 2rem); border-radius: var(--r-m); background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); transition: transform .35s var(--ease); }
+.card { --hue: 255, 146, 1; grid-column: span 2; padding: clamp(1.4rem, 2.2vw, 2rem); border-radius: 24px; background: linear-gradient(#1b0d47, #120733); box-shadow: 0 24px 48px -30px #000; }
 .card:nth-child(3n + 2) { --hue: 0, 255, 1; }
 .card:nth-child(3n) { --hue: 185, 166, 255; }
-.card::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--glow); background: radial-gradient(360px circle at var(--x) var(--y), rgba(var(--hue), .2), transparent 70%); }
-.card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; opacity: var(--glow); background: radial-gradient(260px circle at var(--x) var(--y), rgb(var(--hue)), rgba(var(--hue), .25) 45%, transparent 75%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .card h3 { padding-bottom: .8rem; }
 .card h3::before { content: ""; display: block; width: 26px; height: 26px; margin-bottom: 1.3rem; border-radius: 0 0 26px 0; background: rgb(var(--hue)); }
 .card p, .card li { color: var(--text-soft); }

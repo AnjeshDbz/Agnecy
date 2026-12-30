@@ -3,7 +3,6 @@
    ========================================================================== */
 
 @media (max-width: 1199px) {
-  .pixels { grid-template-columns: repeat(2, 1fr); }
   .gooey__link { padding-inline: .9rem; }
 }
 
@@ -42,9 +41,6 @@
   .sheet__row { padding: .75rem .8rem; gap: .6rem; }
   .tag { flex: 0 1 auto; padding-inline: .65rem; }
   .sheet__shift span { height: 130px; }
-  .pixels { grid-template-columns: 1fr; }
-  .pixel { min-height: 230px; }
-  .pixels > :nth-child(n) { grid-column: auto; }
 
   .hero__sub { min-height: 6em; margin-top: 1.1rem; }
   .hero__cta { margin-top: 1.5rem; gap: .7rem; }

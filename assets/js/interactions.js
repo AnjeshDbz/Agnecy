@@ -1,5 +1,5 @@
 /* ==========================================================================
-   interactions.js: specular buttons, magic bento, pixel cards,
+   interactions.js: specular buttons, service chapters,
    circular text, swarm cursor, journey (How we work)
    ========================================================================== */
 (function () {
@@ -25,59 +25,6 @@
       e = ev;
     }, { passive: true });
   }
-
-  /* ---- Magic bento: one spotlight shared by a grid of cards ---- */
-  $$('.cards').forEach(grid => {
-    const cards = $$('.card', grid);
-    if (hover) {
-      grid.addEventListener('pointermove', e => cards.forEach(card => {
-        const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-        const far = Math.hypot(Math.max(-x, x - r.width, 0), Math.max(-y, y - r.height, 0));
-        card.style.setProperty('--x', x + 'px'); card.style.setProperty('--y', y + 'px');
-        card.style.setProperty('--glow', clamp(1 - far / 240, 0, 1).toFixed(2));
-      }));
-      grid.addEventListener('pointerleave', () => cards.forEach(c => c.style.setProperty('--glow', 0)));
-    }
-  });
-
-  /* ---- Pixel cards: pixels bloom from the centre, then shimmer ---- */
-  $$('.pixel').forEach(card => {
-    const canvas = card.insertBefore(document.createElement('canvas'), card.firstChild);
-    canvas.setAttribute('aria-hidden', 'true');
-    const colors = card.dataset.colors.split(',');
-    let g, px = [], shown = 0, want = 0, running = false;
-    const build = () => {
-      g = fitCanvas(canvas); px = [];
-      const gap = 9, max = Math.hypot(g.w, g.h) / 2;
-      for (let x = 0; x < g.w; x += gap) for (let y = 0; y < g.h; y += gap)
-        px.push({ x, y, c: colors[Math.random() * colors.length | 0], d: Math.hypot(x - g.w / 2, y - g.h / 2) / max, s: 1 + Math.random() * 3.2, f: Math.random() * 6.3, r: 1.5 + Math.random() * 3 });
-      paint(0);
-    };
-    const paint = t => {
-      g.ctx.clearRect(0, 0, g.w, g.h);
-      if (shown < .005) return;
-      for (const p of px) {
-        const k = clamp((shown * 1.5 - p.d) / .5, 0, 1);
-        if (!k) continue;
-        const s = p.s * k * (reduced ? 1 : .72 + .28 * Math.sin(t * p.r + p.f));
-        g.ctx.fillStyle = p.c;
-        g.ctx.fillRect(p.x + (4 - s) / 2, p.y + (4 - s) / 2, s, s);
-      }
-    };
-    const tick = (dt, time) => {
-      shown += clamp(want - shown, -dt / .45, dt / .75);
-      paint(time);
-      if (!want && shown <= 0) { ticker.remove(tick); running = false; }
-    };
-    const set = on => {
-      want = on ? 1 : 0;
-      if (reduced) { shown = want; paint(0); return; }
-      if (!running && on) { running = true; ticker.add(tick); }
-    };
-    new ResizeObserver(build).observe(card);
-    if (hover) { card.addEventListener('pointerenter', () => set(true)); card.addEventListener('pointerleave', () => set(false)); }
-    else new IntersectionObserver(([e]) => set(e.isIntersecting), { threshold: .75 }).observe(card);
-  });
 
   /* ---- Service chapters: the picture follows the service being read ---- */
   $$('.chapter').forEach(card => {
