@@ -229,6 +229,25 @@
       e.preventDefault();
     });
 
+    /* "Drag" label that trails the pointer over the picture */
+    const hint = $('.hero__hint', root);
+    if (hover && hint) {
+      let hx = 0, hy = 0, tx = 0, ty = 0, on = false;
+      const trail = dt => {
+        const k = reduced ? 1 : 1 - Math.exp(-11 * dt);
+        hx += (tx - hx) * k; hy += (ty - hy) * k;
+        hint.style.transform = `translate(${hx}px, ${hy}px) scale(${drag ? .8 : 1})`;
+      };
+      const show = v => { if (v === on) return; on = v; hint.classList.toggle('is-on', v); };
+      root.addEventListener('pointerenter', e => { const r = root.getBoundingClientRect(); hx = tx = e.clientX - r.left; hy = ty = e.clientY - r.top; ticker.add(trail); });
+      root.addEventListener('pointermove', e => {
+        const r = root.getBoundingClientRect();
+        tx = e.clientX - r.left; ty = e.clientY - r.top;
+        show(tx > r.width * .56 && ty > 110 && !e.target.closest('a, button'));
+      });
+      root.addEventListener('pointerleave', () => { show(false); ticker.remove(trail); });
+    }
+
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); u = null; });
     canvas.addEventListener('webglcontextrestored', () => { painted = []; setupGL(); draw(); });
     if (gl) setupGL();

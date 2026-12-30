@@ -40,7 +40,8 @@ const pages = [
 const urls = [];
 const basePath = new URL(`${config.url}/`).pathname; // "/Agnecy/" on GitHub Pages, "/" on an own domain
 for (const { file, meta, body: raw } of pages) {
-  const body = raw.replace(/\{\{list:(\w+)\}\}/g, (_, kind) => renderPage.list(kind, site));
+  // sample blocks (client logos, quotes) appear only when "showSamples" is true in site.config.json
+  const body = raw.replace(/<!--sample-->\n?([\s\S]*?)<!--\/sample-->\n*/g, (_, block) => config.showSamples ? block : '').replace(/\{\{list:(\w+)\}\}/g, (_, kind) => renderPage.list(kind, site));
   const root = meta.absolute ? basePath : '../'.repeat(file.split('/').length - 1);
   const canonical = `${config.url}/${file === 'index.html' ? '' : file}`;
   if (!meta.noindex) urls.push(canonical);
@@ -63,6 +64,7 @@ for (const { file, meta, body: raw } of pages) {
   let html = `${head}${header}${body}${footer}`
     .replace('{{schema}}', () => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c'))
     .replace('{{scripts}}', () => scripts.map(s => `<script src="{{root}}assets/js/${s}.js" defer></script>`).join('\n  '))
+    .replace('{{styles}}', () => (meta.styles || []).map(s => `\n  <link rel="stylesheet" href="{{root}}assets/css/${s}.css">`).join(''))
     .replace('{{robots}}', () => meta.noindex || config.demo ? '<meta name="robots" content="noindex">\n  ' : '')
     .replace('{{ogtype}}', meta.layout === 'article' ? 'article' : 'website')
     .replaceAll('{{title}}', () => esc(meta.title)).replaceAll('{{description}}', () => esc(meta.description))

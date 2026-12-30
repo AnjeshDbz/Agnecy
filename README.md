@@ -30,6 +30,8 @@ Every page shares one header, footer and `<head>`. Edit the sources, then rebuil
 | Homepage, Contact, Work, Blog, Thank you, 404 | `src/pages/` |
 | Example panels on service pages | `src/partials/sheets/` |
 | Layouts for the Markdown pages | `tools/render.mjs`, `assets/css/pages.css` |
+| Homepage section layouts | `assets/css/home.css` |
+| Show the sample client logos and quotes | set `showSamples` to `true` in `src/site.config.json`, then rebuild. The blocks are marked `<!--sample-->` in `src/pages/index.html` |
 | Colours, type, spacing | the variables at the top of `assets/css/style.css` |
 | Hero photos | replace the files in `assets/images/hero/` (`-tall` files are for phones and tablets), then rebuild. File names and focus points are in the slide list in `src/pages/index.html` |
 | Hero scenes without a photo | `assets/js/hero-art.js` |
@@ -72,9 +74,9 @@ Rebuilt from scratch in vanilla JavaScript, with ReactBits as the visual referen
 | Gooey Nav, Card Nav, Flowing Menu | Header, services panel, mobile menu | `navigation.js` |
 | Liquid Drag | Hero | `sliders.js`, `hero-art.js` |
 | Logo Loop, Flex Carousel, Circular Gallery, Infinite Spiral | Clients, projects, Work page, tools | `sliders.js` |
-| Magic Bento, Spotlight Card, Pixel Card | Services, why us | `interactions.js` |
+| Magic Bento, Spotlight Card, Pixel Card | Card grids on inner pages, why us | `interactions.js` |
 | Specular Button, Star Border, Circular Text, Swarm Cursor | Buttons and CTAs | `interactions.js`, `components.css` |
-| Animated Content, Fade Content, Scroll Expand, scroll-filled statement | Scroll effects | `animations.js` |
+| Animated Content, Fade Content, Scroll Expand, scroll-filled statement, stacked service chapters | Scroll effects | `animations.js` |
 | Animated List | Blog and article sidebar | `pages.js` |
 
 All of them respect `prefers-reduced-motion`, and the content stays readable without JavaScript.

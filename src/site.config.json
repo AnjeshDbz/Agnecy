@@ -2,6 +2,7 @@
   "name": "Naka Digital",
   "url": "https://anjeshdbz.github.io/Agnecy",
   "demo": true,
+  "showSamples": false,
   "email": "hello@nakadigital.example",
   "phoneDisplay": "+91 12345 67890",
   "phoneLink": "+911234567890",

@@ -26,9 +26,9 @@
     }, { passive: true });
   }
 
-  /* ---- Magic bento: shared spotlight, tilt, sparks, click ripple ---- */
-  $$('.bento, .cards').forEach(grid => {
-    const cards = $$('.bento__card, .card', grid);
+  /* ---- Magic bento: one spotlight shared by a grid of cards ---- */
+  $$('.cards').forEach(grid => {
+    const cards = $$('.card', grid);
     if (hover) {
       grid.addEventListener('pointermove', e => cards.forEach(card => {
         const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -38,36 +38,6 @@
       }));
       grid.addEventListener('pointerleave', () => cards.forEach(c => c.style.setProperty('--glow', 0)));
     }
-    if (reduced || grid.matches('.cards')) return; // plain cards only get the spotlight
-    cards.forEach(card => {
-      if (hover) {
-        const sparks = [];
-        card.addEventListener('pointermove', e => {
-          const r = card.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
-          card.style.transform = `perspective(1100px) translate(${nx * 8}px, ${ny * 8}px) rotateX(${-ny * 6}deg) rotateY(${nx * 5}deg)`;
-        });
-        card.addEventListener('pointerenter', () => {
-          for (let i = 0; i < 9; i++) {
-            const s = Object.assign(document.createElement('span'), { className: 'bento__spark' });
-            s.style.left = rand(8, 92) + '%'; s.style.top = rand(10, 90) + '%';
-            card.append(s); sparks.push(s);
-            s.animate({ opacity: [0, .9] }, { duration: 400, delay: i * 50, fill: 'both' });
-            s.animate({ transform: ['none', `translate(${rand(-50, 50)}px, ${rand(-50, 50)}px)`] }, { duration: rand(2000, 4000), iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
-          }
-        });
-        card.addEventListener('pointerleave', () => {
-          card.style.transform = '';
-          sparks.splice(0).forEach(s => { s.animate({ opacity: 0 }, { duration: 300, fill: 'forwards' }).onfinish = () => s.remove(); });
-        });
-      }
-      card.addEventListener('pointerdown', e => {
-        const r = card.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
-        const s = Object.assign(document.createElement('span'), { className: 'bento__ripple' });
-        Object.assign(s.style, { width: d + 'px', height: d + 'px', left: e.clientX - r.left - d / 2 + 'px', top: e.clientY - r.top - d / 2 + 'px' });
-        card.append(s);
-        s.animate({ transform: ['scale(0)', 'scale(1)'], opacity: [1, 0] }, { duration: 800, easing: 'ease-out', fill: 'forwards' }).onfinish = () => s.remove();
-      });
-    });
   });
 
   /* ---- Pixel cards: pixels bloom from the centre, then shimmer ---- */
@@ -109,6 +79,16 @@
     else new IntersectionObserver(([e]) => set(e.isIntersecting), { threshold: .75 }).observe(card);
   });
 
+  /* ---- Service chapters: the picture follows the service being read ---- */
+  $$('.chapter').forEach(card => {
+    const links = $$('li a', card), pics = $$('.chapter__pics img', card);
+    const show = i => [links, pics].forEach(set => set.forEach((el, k) => el.classList.toggle('is-on', k === i)));
+    links.forEach((a, i) => {
+      if (hover) a.addEventListener('pointerenter', () => show(i));
+      a.addEventListener('focus', () => show(i));
+    });
+  });
+
   /* ---- Circular text ---- */
   $$('.circular').forEach(link => {
     const ring = $('.circular__ring', link), chars = [...ring.dataset.text];
@@ -147,7 +127,7 @@
     }
     whileVisible(section, (dt, t) => {
       // idle: roam the right half, clear of the headline (above it on phones)
-      const home = target || (g.w < 768 ? { x: g.w * (.72 + .1 * Math.sin(t * .4)), y: 70 + 14 * Math.sin(t * .63) } : { x: g.w * (.72 + .17 * Math.sin(t * .4)), y: g.h * (.48 + .26 * Math.sin(t * .63)) });
+      const home = target || (section.dataset.swarmHome === 'low' ? { x: g.w * (.5 + .3 * Math.sin(t * .4)), y: g.h * (.68 + .05 * Math.sin(t * .63)) } : g.w < 768 ? { x: g.w * (.72 + .1 * Math.sin(t * .4)), y: 70 + 14 * Math.sin(t * .63) } : { x: g.w * (.72 + .17 * Math.sin(t * .4)), y: g.h * (.48 + .26 * Math.sin(t * .63)) });
       let hx = 0, hy = 0;
       if (hot) { const r = hot.getBoundingClientRect(), c = canvas.getBoundingClientRect(); home.x = r.left - c.left + r.width / 2; home.y = r.top - c.top + r.height / 2; hx = r.width / 2 + 16; hy = r.height / 2 + 16; }
       const spread = target ? 105 : g.w < 768 ? 62 : Math.min(200, g.w * .28), damp = Math.exp(-3.4 * dt);

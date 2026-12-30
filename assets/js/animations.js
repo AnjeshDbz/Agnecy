@@ -37,10 +37,35 @@
   $$('[data-fade]').forEach(el => prepare(el, [el], /^H\d$/.test(el.tagName) ? line : fade));
   $$('[data-stagger]').forEach(el => prepare(el, Array.from(el.children), rise));
 
+  /* ---- Hero entrance: headline, text, buttons, then the slide tabs ---- */
+  $$('.hero h1, .hero__sub, .hero__cta, .hero__tabs button').forEach((el, i) => {
+    const head = el.nodeName === 'H1';
+    el.animate(head ? line : rise.map((k, n) => n ? k : { opacity: 0, transform: 'translateY(26px)' }), { duration: head ? 1000 : 800, delay: 120 + i * 95, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+  });
+
+  /* ---- Service chapters: each card settles back as the next one covers it ---- */
+  $$('[data-chapters]').forEach(root => {
+    const cards = $$('.chapter', root), pinned = matchMedia('(min-width: 1024px) and (min-height: 740px)');
+    let queued = false;
+    const apply = () => {
+      queued = false;
+      cards.forEach((c, i) => {
+        const next = cards[i + 1];
+        const p = next && pinned.matches ? clamp(1 - (next.getBoundingClientRect().top - 90) / c.offsetHeight, 0, 1) : 0;
+        c.style.transform = p ? `scale(${1 - .06 * p})` : '';
+        c.style.filter = p ? `brightness(${1 - .45 * p})` : '';
+      });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(apply); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+  });
+
   /* ---- Scroll-filled statement ---- */
   $$('[data-fill]').forEach(el => {
     const words = [];
     const split = node => Array.from(node.childNodes).forEach(n => {
+      if (n.nodeName === 'IMG') { words.push(n); return; }
       if (n.nodeType !== 3) return split(n);
       const out = document.createDocumentFragment();
       n.textContent.split(/(\s+)/).forEach(t => {
